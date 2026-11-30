@@ -1,8 +1,8 @@
 // ====================================
-// TESTES COMPLETOS DE MÉTODOS DE TIPOS
+// FULL TYPE METHODS TEST
 // ====================================
 
-PRINTL("===== TESTES COM STRINGS =====");
+PRINTL("===== TESTS WITH STRINGS =====");
 STR msg = "hello world";
 PRINTL("Original: " + msg);
 PRINTL("Upper: " + msg.UPPER());
@@ -14,9 +14,9 @@ PRINTL("Ends with 'world': " + msg.ENDSWITH("world"));
 PRINTL("Contains 'world': " + msg.CONTAINS("world"));
 PRINTL("Replace 'world' with 'MowLang': " + msg.REPLACE("world", "MowLang"));
 
-// ===== TESTES COM LISTAS =====
+// ===== TESTS WITH LISTS =====
 PRINTL("");
-PRINTL("===== TESTES COM LISTAS =====");
+PRINTL("===== TESTS WITH LISTS =====");
 LIST myList = [1, 2, 3, 4, 5];
 PRINTL("Original list LENGTH: " + myList.LENGTH());
 myList.APPEND(6);
@@ -25,16 +25,16 @@ PRINTL("Contains 3: " + myList.CONTAINS(3));
 PRINTL("Count of 3: " + myList.COUNT(3));
 PRINTL("Index of 3: " + myList.INDEX(3));
 
-// ===== TESTES COM DICIONARIOS =====
+// ===== TESTS WITH DICTIONARIES =====
 PRINTL("");
-PRINTL("===== TESTES COM DICIONARIOS =====");
-DICT person = {"name": "João", "age": "25", "city": "São Paulo"};
+PRINTL("===== TESTS WITH DICTIONARIES =====");
+DICT person = {"name": "Mark", "age": "25", "city": "Arizona"};
 PRINTL("Dict LENGTH: " + person.LENGTH());
 PRINTL("Contains 'name': " + person.CONTAINS("name"));
 
-// ===== TESTES COM INTEIROS =====
+// ===== TESTS WITH INTEGERS =====
 PRINTL("");
-PRINTL("===== TESTES COM INTEIROS =====");
+PRINTL("===== TESTS WITH INTEGERS =====");
 INT num = 42;
 INT absVal = (-42).ABS();
 PRINTL("Absolute value of -42: " + absVal);
@@ -45,9 +45,9 @@ INT binNum = 8;
 STR binVal = (binNum).TO_BIN();
 PRINTL("Bin of 8: " + binVal);
 
-// ===== TESTES COM FLOATS =====
+// ===== TESTS WITH FLOATS =====
 PRINTL("");
-PRINTL("===== TESTES COM FLOATS =====");
+PRINTL("===== TESTS WITH FLOATS =====");
 FLOAT val = 3.14159;
 PRINTL("Value: " + val);
 FLOAT absFloat = (-3.14).ABS();
@@ -55,9 +55,9 @@ PRINTL("Abs of -3.14: " + absFloat);
 FLOAT rounded = val.ROUND(2);
 PRINTL("Rounded: " + rounded);
 
-// ===== TESTES COM BOOLEANOS =====
+// ===== TESTS WITH BOOLEANS =====
 PRINTL("");
-PRINTL("===== TESTES COM BOOLEANOS =====");
+PRINTL("===== TESTS WITH BOOLEANS =====");
 BOOL flag = 1;
 INT flagInt = (flag).INT();
 PRINTL("Boolean to INT: " + flagInt);
@@ -65,4 +65,4 @@ STR flagStr = (flag).STR();
 PRINTL("Boolean to string: " + flagStr);
 
 PRINTL("");
-PRINTL("===== TESTES COMPLETADOS COM SUCESSO! =====");
+PRINTL("===== TESTS WERE FINISHED SUCCESSFULLY! =====");

@@ -1,0 +1,16 @@
+CLASS Person {
+    STR name;
+    INT age;
+}
+
+Person alice;
+PRINTL("Before assignment:");
+PRINTL(alice);
+
+alice.name = "Alice";
+PRINTL("After name assignment:");
+PRINTL(alice);
+
+alice.age = 28;
+PRINTL("After age assignment:");
+PRINTL(alice);

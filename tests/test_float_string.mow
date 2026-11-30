@@ -1,0 +1,15 @@
+LIST stack = [];
+
+// Test 1: Simple string with escape
+PRINTL("Test with newline:\nLine 2");
+
+// Test 2: FLOAT conversion from READ input
+PRINTL("Enter a number:");
+FLOAT num = FLOAT(READ(""));
+PRINTL("You entered: " + num);
+
+// Test 3: Arithmetic with converted values
+FLOAT a = 10;
+FLOAT b = 3;
+FLOAT result = a * b;
+PRINTL("10 * 3 = " + result);

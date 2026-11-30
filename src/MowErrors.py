@@ -1,23 +1,23 @@
 from MowDebug import MowLangError
-from MowTypes import Token
+from MowTypes import Token, MowException
 
 def ThrowRuntimeError(Message: str, Token: Token, Globals: dict):
-    MowLangError(f"Runtime Error: {Message.strip()}", Token, Globals["FILE"], Globals["LINES"])
+    raise MowException("RuntimeError", Message.strip(), Token)
 
 def ThrowValueError(Message: str, Token: Token, Globals: dict):
-    MowLangError(f"Value Error: {Message.strip()}", Token, Globals["FILE"], Globals["LINES"])
+    raise MowException("ValueError", Message.strip(), Token)
 
 def ThrowTypeError(Message: str, Token: Token, Globals: dict):
-    MowLangError(f"Type Error: {Message.strip()}", Token, Globals["FILE"], Globals["LINES"])
+    raise MowException("TypeError", Message.strip(), Token)
 
 def ThrowNameError(Message: str, Token: Token, Globals: dict):
-    MowLangError(f"Name Error: {Message.strip()}", Token, Globals["FILE"], Globals["LINES"])
+    raise MowException("NameError", Message.strip(), Token)
 
 def ThrowSyntaxError(Message: str, Token: Token, Globals: dict):
-    MowLangError(f"Syntax Error: {Message.strip()}", Token, Globals["FILE"], Globals["LINES"])
+    raise MowException("SyntaxError", Message.strip(), Token)
 
 def ThrowNotImplementedError(Message: str, Token: Token, Globals):
-    MowLangError(f"Not Implemented Error: {Message.strip()}", Token, Globals["FILE"], Globals["LINES"])
+    raise MowException("NotImplementedError", Message.strip(), Token)
 
 def ThrowKeyboardInterruptError(Message: str, Token: Token, Globals):
-    MowLangError(f"Keyboard Interrupted Error: {Message.strip()}", Token, Globals["FILE"], Globals["LINES"])
+    raise MowException("KeyboardInterruptError", Message.strip(), Token)

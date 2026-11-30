@@ -1,0 +1,11 @@
+/* Debug test 2 */
+INT a = 0 - 3;
+PRINTL("Value of a (0 - 3):");
+PRINT(a);
+PRINTL("");
+
+IF (a > 0) {
+    PRINTL("a is positive");
+} ELSE {
+    PRINTL("a is NOT positive");
+};

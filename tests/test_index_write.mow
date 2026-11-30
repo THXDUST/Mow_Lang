@@ -1,0 +1,7 @@
+/* Debug list indexing write */
+LIST myList = [10, 20, 30];
+PRINTL("Before:");
+PRINTL(myList);
+myList[0] = 100;
+PRINTL("After myList[0] = 100:");
+PRINTL(myList);

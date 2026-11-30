@@ -1,0 +1,14 @@
+// Test START and END methods with valid list
+LIST myList = [10, 20, 30, 40, 50];
+PRINTL("First element (START): " + myList.START()); // 10
+PRINTL("Last element (END): " + myList.END()); // 50
+
+// Test with single element
+LIST singleList = [99];
+PRINTL("Single element START: " + singleList.START()); // 99
+PRINTL("Single element END: " + singleList.END()); // 99
+
+// Test with empty list - should throw error
+LIST emptyList = [];
+PRINTL("Testing empty list START:");
+PRINTL(emptyList.START()); // Runtime error

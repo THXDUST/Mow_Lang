@@ -1,0 +1,8 @@
+/* Very simple debug */
+LIST x = [1, 2, 3];
+PRINTL("x before:");
+PRINTL(x);
+PRINTL("Setting x[0] = 99");
+x[0] = 99;
+PRINTL("x after:");
+PRINTL(x);

@@ -36,8 +36,8 @@ INT num = 42;
 INT h = (-42).ABS();
 PRINTL(h);
 PRINTL("Absolute value of -42: " + (-42).ABS());
-PRINTL("Hex of 255: " + 255.TO_HEX());
-PRINTL("Bin of 8: " + 8.TO_BIN());
+PRINTL("Hex of 255: " + (255).TO_HEX());
+PRINTL("Bin of 8: " + (8).TO_BIN());
 
 // ===== FLOATS Tests =====
 PRINTL("");

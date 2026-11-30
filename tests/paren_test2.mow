@@ -1,4 +1,4 @@
-// Teste com parênteses simples
+// Test with simple parenthesis
 INT result1 = (42).ABS();
 PRINTL(result1);
 

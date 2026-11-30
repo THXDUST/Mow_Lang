@@ -1,0 +1,32 @@
+FLOAT numA = 0;
+FLOAT numB = 1;
+
+WHILE (numA != numB) {
+  PRINTL("--------------------\n");
+  numA = FLOAT(READ("Insert one number: "));
+  numB = FLOAT(READ("Insert one more number: "));
+
+  IF (numA-numB == 0) {
+    BREAK;
+  }
+
+  PRINTL("Not equal numbers");
+}
+
+PRINTL("Equal numbers");
+
+/* EXPECTED OUTPUT AS IS:
+USING "1" AND "1" AS INPUT:
+--------------------
+
+Insert one number: 1
+Insert one more number: 1
+Equal numbers
+
+USING "1" AND "2" AS INPUT:
+--------------------
+
+Insert one number: 1
+Insert one more number: 2
+Not equal numbers
+*/

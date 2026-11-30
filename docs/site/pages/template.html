@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs — MowLang</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">MowLang</div>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="getting-started.html">Get Started</a>
+        <a href="language.html">Language</a>
+        <a href="examples.html">Examples</a>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌗</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <aside class="sidebar">
+      <h3>Documentation</h3>
+      <nav class="side-nav">
+        <a href="getting-started.html">Get Started</a>
+        <a href="language.html">Language</a>
+        <a href="types.html">Types</a>
+        <a href="functions.html">Functions</a>
+        <a href="control-flow.html">Control Flow</a>
+        <a href="exception-handling.html">Exceptions</a>
+        <a href="imports.html">Imports</a>
+        <a href="examples.html">Examples</a>
+      </nav>
+    </aside>
+    <section class="content">
+      <article id="markdown"></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> MowLang.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../js/theme.js"></script>
+  <script>
+    // Simple MD loader: ?doc=GETTING_STARTED.md
+    (async function(){
+      const params = new URLSearchParams(location.search);
+      const doc = params.get('doc');
+      const target = document.getElementById('markdown');
+      if(!doc){ target.innerHTML = '<p>Select a document from the sidebar.</p>'; return; }
+      // Load from local mds/ folder (relative to pages/)
+      const url = '../mds/' + doc;
+      
+      try{
+        const res = await fetch(url);
+        if(!res.ok) throw new Error('Not found');
+        const md = await res.text();
+        marked.setOptions({
+          highlight: function(code, lang){
+            try { return hljs.highlight(code, { language: lang || 'plaintext' }).value; }
+            catch(e){ return code; }
+          }
+        });
+        target.innerHTML = marked.parse(md);
+        
+        // Fix internal .md links to use template.html?doc=...
+        target.querySelectorAll('a[href$=".md"]').forEach(link => {
+          const href = link.getAttribute('href');
+          if(!href.startsWith('http')) {
+            link.setAttribute('href', 'template.html?doc=' + href);
+          }
+        });
+      }catch(e){
+        target.innerHTML = '<p>Failed to load: ' + doc + '<br><small>Make sure the file exists in Docs/Site/mds/</small></p>';
+      }
+    })();
+  </script>
+</body>
+</html>

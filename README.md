@@ -1,152 +1,229 @@
 # MowLang - Language and Interpreter
 
-**DISCLAIMER: I DID NOT ADAPTED THE OLD EXAMPLES TO THIS NEW REMAKE, INSTEAD, THEY ARE ADAPTED TO A PAST REMAKE I DID THAT WAS NOT POSTED ON GITHUB DUE TO LOTS OF ERRORS AND INCONSISTENCIES THAT ARE NOT PRESENT ON THE CURRENT REMAKE, THIS PAST REMAKE VERSION IS PRESENT UNDER OldVersions/25-09-16.**
-<br /><br />
-This repository contains the Python interpreter for the MowLang language. This README provides a concise reference with commands, short descriptions and syntax examples, followed by a table of command arguments.
+A statically-typed, C-like programming language with Python-based interpreter.
 
-Quick start<br />
-Open a terminal in the project folder.<br />
+## 📚 Documentation
+
+MowLang has comprehensive documentation spread across multiple guides:
+
+| Document | Description |
+|----------|-------------|
+| **[GETTING_STARTED.md](GETTING_STARTED.md)** | Start here! Introduction and basic concepts |
+| **[LANGUAGE.md](LANGUAGE.md)** | Complete language reference with all features |
+| **[TYPES.md](TYPES.md)** | Data types and type system |
+| **[FUNCTIONS.md](FUNCTIONS.md)** | Function definition and usage |
+| **[CONTROL_FLOW.md](CONTROL_FLOW.md)** | Loops, conditionals, and flow control |
+| **[EXCEPTION_HANDLING.md](EXCEPTION_HANDLING.md)** | Try-catch-finally and error handling |
+| **[IMPORTS.md](IMPORTS.md)** | Modules and imports (MATH, custom) |
+| **[EXAMPLES.md](EXAMPLES.md)** | Code examples and patterns |
+| **[DOCUMENTATION.md](DOCUMENTATION.md)** | 📍 Navigation guide (find what you need) |
+
+## 🚀 Quick Start
+
+Open a terminal in the project folder and run:
+
+```powershell
+python src/mowlang.py myprogram.mow [--debug]
+```
+
+**Hello World Example:**
+
+Create `hello.mow`:
+```mowlang
+PRINTL("Hello, World!");
+```
+
 Run:
 ```powershell
-python mowlang.py [file path] [--debug]
+python src/mowlang.py hello.mow
 ```
 
-
-# MowLang - Cheat-sheet & Quick Reference
-
-This file is a compact cheat-sheet for MowLang. It focuses on commands, syntax, types and short examples.<br />
-
-Commands - description and syntax
-| Keyword | Description | Syntax / Example |
-|---|---|---|
-| `PRINT` / `PRINTL` | Evaluate expression and print it; `PRINTL` appends newline. | `PRINT("Hello");` `PRINTL(var);` |
-| `EXIT` | Exit program with numeric code. | `EXIT(0);` |
-| `LABEL` | Create named label for `GOTO`. | `LABEL("start");` |
-| `GOTO` | Jump to a label. | `GOTO("start");` |
-| `FUNCTION` | Define function. Optional return type. | `FUNCTION VOID foo(a: INT) { ... }` |
-| `RETURN` | Return a value from a function. | `RETURN(42);` |
-| `CLASS` | Declare class with typed properties/methods. | `CLASS Person { STR name; INT age; FUNCTION VOID say() { ... } }` |
-| Instance creation | Declare an instance of a class. | `Person john;` then `john.setName("X");` |
-| Member access `.` | Access/read/write properties or call methods. | `john.name` `john.setAge(30);` |
-| Variable declaration | Typed variable declaration and optional init. | `INT x;` `STR s = "hi";` |
-| `FOR` | Runs a loop, can be passed a list or dict to iterate over it. | `FOR (INT x = 0; x < 10; x = x + 1) { body }` <br /> `FOR (CONST item : LIST([1, 2, 3])) { body }` <br /> `FOR (CONST key, CONST value : DICT({"key1": "value1", "key2": 2})) { body }`|
-| `WHILE` | Runs a loop while a condition is true. | `WHILE (TRUE) { body }` |
-| `BREAK` | Stops any loop currently running. | `BREAK` |
-| `CONTINUE` | Proceed to the next loop iteration. | `CONTINUE` |
-| `BREAKPOINT` | Adds a breakpoint to stop the program, helps debugging and shows variables, classes, labels and functions. | `BREAKPOINT()` |
-| `DEFINE` | Defines variables that will be used by the interpreter. | `DEFINE StackDeprecationNoWarnings TRUE; // Using Stack will not produce Pending Deprecation Warning` |
-| `READ` | Simply reads user inputs. | `READ([optional: input prompt])` <br /> `STR input = READ("~> ");` |
-
-Types <br />
-`INT`, `FLOAT`, `STR`, `BOOL`, `LIST`, `DICT`, `CHAR`, `VOID`.
-
-Expressions & operators <br>
-Arithmetic: `+ - * / ^` (power). Relational: `< > <= >= == !=`. Logic: `&& || !`. String concatenation: `+` when operand is string.
-
-Functions <br>
-Syntax: `FUNCTION [RET_TYPE] [STATIC/CONST] name(param: TYPE, ...) { body }`. Params may have defaults. Use `RETURN(value)` for non-`VOID` returns. Essentially, using STATIC or CONST will produce the same result on functions.
-
-Classes / OOP <br>
-Declare properties and methods inside `CLASS`. Inside methods `this` refers to the instance. Property access uses dot `this.prop` or `instance.prop`.
-
-List literals <br>
-Use `[a, b, c]` - elements can be expressions.
-
-Comments <br>
-Line: `// comment`. Block: `/* comment */`.
-
-Error reporting & debugging <br>
-Interpreter throws syntax/name/type errors with location info.
-<br />
-
-## Examples (ErrorsTesting2.mow)
+Output:
 ```
-CLASS Person {
-    STR name;
-    INT age;
-    FUNCTION VOID sayHello() {
-        PRINTL("Hello, my name is " + this.name);
-    }
+Hello, World!
+```
 
-    FUNCTION VOID setAge(newAge: INT) {
-        this.age = newAge;
-    }
+## ✨ Language Highlights
 
-    FUNCTION VOID setName(newName: STR) {
-        this.name = newName;
+- **Statically Typed** - All variables have declared types (INT, FLOAT, STR, BOOL, etc.)
+- **C-like Syntax** - Familiar syntax with clear structure
+- **Exception Handling** - Full try-catch-finally-throw support
+- **Object-Oriented** - Classes with properties and methods
+- **Functions** - First-class functions with recursion
+- **Built-in Modules** - MATH module and custom imports
+- **Error Handling** - Robust error reporting with line/column info
+
+## 📖 Feature Summary
+
+
+## 📖 Feature Summary
+
+### Variables & Types
+- Primitive types: `INT`, `FLOAT`, `STR`, `BOOL`, `CHAR`
+- Collections: `LIST`, `DICT`
+- Type conversion and validation
+- Constants with `CONST`
+
+### Control Flow
+- If-Else conditionals
+- For, While loops
+- Break and Continue
+- Labels and Goto
+
+### Functions
+- Function definition with parameters
+- Default parameters
+- Return values
+- Recursion support
+- Local scope
+
+### Object-Oriented Programming
+- Classes with properties and methods
+- Instance creation and manipulation
+- Method calls with `this` reference
+
+### Exception Handling
+- `TRY-CATCH-FINALLY` blocks
+- `THROW` custom exceptions
+- Catchable exception types:
+  - TypeError (type conversion)
+  - NameError (undefined variables)
+  - RuntimeError (general runtime)
+  - ValueError (invalid values)
+  - SyntaxError (syntax issues)
+  - KeyboardInterruptError (Ctrl+C)
+
+### Built-in Functions & Modules
+- I/O: `PRINT`, `PRINTL`, `READ`
+- Math Module: `SQRT`, `ABS`, `POW`, `SIN`, `COS`, `TAN`, `LOG`, etc.
+- Type conversion: `INT()`, `FLOAT()`, `STR()`
+- Collection functions: `LEN()`
+- Debugging: `BREAKPOINT()`
+
+## 💻 Program Structure
+
+Minimal program:
+```mowlang
+PRINTL("Hello from MowLang!");
+```
+
+With imports:
+```mowlang
+IMPORT("MATH");
+
+FUNCTION INT double(x: INT) {
+    RETURN(x * 2);
+}
+
+INT result = double(21);
+PRINTL("Result: " + result);
+```
+
+With classes and error handling:
+```mowlang
+CLASS Calculator {
+    FUNCTION INT add(a: INT, b: INT) {
+        RETURN(a + b);
     }
 }
 
-Person john; // Instanciate Person
-john.setName("John"); // Define instance name to "John"
-john.sayHello(); // Prints: Hello, my name is John
-john.setAge(31); // Define instance age to 31
-PRINTL(john); // Prints: Instance of Person (name=John, age=31)
-```
-More can be found through example files at examples directory.
-
-Contributing & tests <br />
-- Add `.mow` examples and run `mowlang.py` for manual tests.
-<br /><br />
-
-# Type Methods in MowLang
-
-This documentation describes all native methods available for data types in MowLang.
-
-## STRING (STR)
-
-Available string methods:
-
-| Method | Parameters | Description |
-|--------|-----------|-----------|
-| `UPPER()` | - | Converts the string to uppercase |
-| `LOWER()` | - | Converts the string to lowercase |
-| `LENGTH()` | - | Returns the string length |
-| `TRIM()` | - | Removes whitespace from the beginning and end |
-| `STRIP()` | - | Alias for `TRIM()` |
-| `REVERSE()` | - | Returns the reversed string |
-| `REPLACE(old, new)` | old (STR), new (STR) | Replaces occurrences of `old` with `new` |
-| `SPLIT(sep)` | sep (STR, optional) | Splits the string by a separator (default: space) |
-| `STARTSWITH(prefix)` | prefix (STR) | Returns 1 if it starts with `prefix`, otherwise 0 |
-| `ENDSWITH(suffix)` | suffix (STR) | Returns 1 if it ends with `suffix`, otherwise 0 |
-| `CONTAINS(substr)` | substr (STR) | Returns 1 if it contains `substr`, otherwise 0 |
-| `FIND(substr)` | substr (STR) | Returns the index of `substr` or -1 if not found |
-| `COUNT(substr)` | substr (STR) | Counts occurrences of `substr` |
-| `ISDIGIT()` | - | Returns 1 if all characters are digits, otherwise 0 |
-| `ISALPHA()` | - | Returns 1 if all characters are letters, otherwise 0 |
-| `ISALNUM()` | - | Returns 1 if alphanumeric, otherwise 0 |
-| `ISSPACE()` | - | Returns 1 if all characters are whitespace, otherwise 0 |
-
-### Examples
-
-```mow
-STR text = "Hello World";
-PRINTL(text.UPPER());
-PRINTL(text.LOWER());
-PRINTL(text.LENGTH());
-PRINTL(text.REVERSE());
-PRINTL(text.STARTSWITH("Hello"));
-PRINTL(text.REPLACE("World", "MowLang"));
+TRY {
+    Calculator calc;
+    INT sum = calc.add(5, 3);
+    PRINTL("5 + 3 = " + sum);
+} CATCH (Exception e) {
+    PRINTL("Error: " + e);
+}
 ```
 
-## LIST
+## 📋 Cheat Sheet - Keywords
+| Keyword | Type | Description |
+|---------|------|-------------|
+| `INT`, `FLOAT`, `STR`, `BOOL`, `CHAR`, `VOID` | Type | Primitive types |
+| `LIST`, `DICT` | Type | Collection types |
+| `CONST` | Modifier | Make constant |
+| `FUNCTION` | Declaration | Define function |
+| `CLASS` | Declaration | Define class |
+| `IF`, `ELSE` | Control | Conditionals |
+| `FOR`, `WHILE` | Loop | Loop statements |
+| `BREAK`, `CONTINUE` | Loop | Loop control |
+| `RETURN` | Control | Return from function |
+| `TRY`, `CATCH`, `FINALLY` | Exception | Exception handling |
+| `THROW` | Exception | Throw exception |
+| `LABEL`, `GOTO` | Control | Jumps |
+| `PRINT`, `PRINTL` | I/O | Output |
+| `READ` | I/O | Input |
+| `IMPORT` | Module | Import module |
+| `DEFINE` | Config | Config directive |
+| `EVAL` | Execution | Execute Python |
+| `BREAKPOINT` | Debug | Debug breakpoint |
+| `EXIT` | Control | Exit program |
 
-Available list methods:
+## 🔗 Documentation Map
 
-| Method | Parameters | Description |
-|--------|-----------|-----------|
-| `APPEND(item)` | item (any type) | Adds an item to the end of the list |
-| `POP(idx)` | idx (INT, optional, default: -1) | Removes and returns the item at index |
-| `REMOVE(item)` | item (any type) | Removes the first occurrence of the item |
-| `INSERT(idx, item)` | idx (INT), item (any type) | Inserts the item at the index |
-| `CLEAR()` | - | Removes all items |
-| `LENGTH()` | - | Returns the number of items |
-| `REVERSE()` | - | Reverses the order of items |
-| `SORT()` | - | Sorts the items |
-| `INDEX(item)` | item (any type) | Returns the index of the first occurrence |
-| `COUNT(item)` | item (any type) | Counts occurrences of the item |
-| `COPY()` | - | Returns a copy of the list |
-| `CONTAINS(item)` | item (any type) | Returns 1 if it contains the item, otherwise 0 |
+**Getting Started:**
+- New to MowLang? → [GETTING_STARTED.md](GETTING_STARTED.md)
+- Need navigation help? → [DOCUMENTATION.md](DOCUMENTATION.md)
+- Want a file index? → [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md)
+
+**Learning the Language:**
+- Complete reference → [LANGUAGE.md](LANGUAGE.md)
+- Type system → [TYPES.md](TYPES.md)
+- Functions → [FUNCTIONS.md](FUNCTIONS.md)
+- Control flow → [CONTROL_FLOW.md](CONTROL_FLOW.md)
+- Exceptions → [EXCEPTION_HANDLING.md](EXCEPTION_HANDLING.md)
+- Modules → [IMPORTS.md](IMPORTS.md)
+
+**Practical Work:**
+- Code examples → [EXAMPLES.md](EXAMPLES.md)
+- Run test files in `examples*.mow`
+
+## 🧪 Testing & Debugging
+
+Run with debug mode:
+```powershell
+python src/mowlang.py myprogram.mow --debug
+```
+
+Use `BREAKPOINT()` in code to pause execution and inspect variables.
+
+## 📂 Project Structure
+
+```
+MowLang/
+├── src/                    # Interpreter source
+│   ├── mowlang.py         # Main entry point
+│   ├── MowTypes.py        # Type system
+│   ├── MowErrors.py       # Error handling
+│   ├── MowImports.py      # Module system
+│   ├── MowDebug.py        # Debug utilities
+│   ├── MowMethods.py      # Method handling
+│   └── MowUtils.py        # Utilities
+├── tests/                  # Test files
+├── examples*.mow          # Example programs
+├── README.md             # This file (overview & quick reference)
+├── LANGUAGE.md           # Complete language reference
+├── TYPES.md              # Type guide
+├── FUNCTIONS.md          # Function guide
+├── CONTROL_FLOW.md       # Control flow guide
+├── EXCEPTION_HANDLING.md # Exception guide
+├── IMPORTS.md            # Module guide
+├── GETTING_STARTED.md    # Getting started guide
+└── EXAMPLES.md           # Code examples
+```
+
+## 🤝 Contributing
+
+This project is actively developed. Test files are in the `tests/` directory.
+
+## 🎯 Quick Links
+
+- **[LANGUAGE.md](LANGUAGE.md)** - Complete feature reference
+- **[GETTING_STARTED.md](GETTING_STARTED.md)** - Introduction and basics
+- **[EXCEPTION_HANDLING.md](EXCEPTION_HANDLING.md)** - Error handling
+- **[EXAMPLES.md](EXAMPLES.md)** - Code samples
+- **[FUNCTIONS.md](FUNCTIONS.md)** - Functions guide
+- **[IMPORTS.md](IMPORTS.md)** - Modules guide
 
 ### Examples
 

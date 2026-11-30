@@ -1,0 +1,41 @@
+// Real-World Example: Safe Type Conversions
+
+FUNCTION INT stringToInt(val: STR) {
+    TRY {
+        INT result = val;
+        RETURN(result);
+    } CATCH (TypeError e) {
+        PRINTL("Could not convert '" + val + "' to integer");
+        RETURN(0);
+    }
+}
+
+PRINTL("=== Safe Type Conversion Example ===");
+PRINTL("Demonstra como tratar erros de conversao de tipo");
+
+PRINTL("\nTesting string to int conversion:");
+PRINTL("'123' converts to: " + stringToInt("123"));
+PRINTL("'abc' converts to: " + stringToInt("abc"));
+PRINTL("'456' converts to: " + stringToInt("456"));
+PRINTL("'789abc' converts to: " + stringToInt("789abc"));
+
+// Example 2: Safe Variable Access
+FUNCTION VOID accessVariable(name: STR) {
+    TRY {
+        PRINTL(name);
+    } CATCH (NameError e) {
+        PRINTL("[Handler] Variable not found: " + e);
+    }
+}
+
+PRINTL("\n=== Accessing potentially undefined variables ===");
+
+FUNCTION demonstrateError() {
+    TRY {
+        PRINTL(might_not_exist);
+    } CATCH (NameError e) {
+        PRINTL("[OK] Caught error: " + e);
+    }
+}
+
+demonstrateError();

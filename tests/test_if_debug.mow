@@ -1,0 +1,11 @@
+/* Debug test */
+INT y = -3;
+PRINTL("Value of y:");
+PRINT(y);
+PRINTL("");
+
+IF (y > 0) {
+    PRINTL("y is positive");
+} ELSE {
+    PRINTL("y is NOT positive");
+};

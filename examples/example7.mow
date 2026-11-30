@@ -1,0 +1,19 @@
+IMPORT("RANDOM");
+
+--> Generates a random decimal between 0 and 1
+PRINTL(RANDOM.RANDOM());
+
+--> Generates a random integer number between 0 and 50
+PRINTL(RANDOM.RANDINT(0, 50));
+
+--> Generates a random float number between 25 and 75
+PRINTL(RANDOM.RANDFLOAT(25, 75));
+
+EXIT(0);
+
+/* EXPECTED OUTPUT AS IS:
+SINCE THE NUMBERS ARE RANDOM, EXPECT OTHER NUMBERS
+0.3842549380407412
+48
+25.44529309741883
+*/

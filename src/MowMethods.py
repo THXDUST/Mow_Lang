@@ -1,9 +1,6 @@
 class BuiltInMethods:
-    """Gerencia métodos nativos para tipos de dados em MowLang"""
-    
     @staticmethod
     def get_string_methods():
-        """Retorna métodos disponíveis para strings"""
         return {
             "UPPER": lambda s: s.upper(),
             "LOWER": lambda s: s.lower(),
@@ -26,7 +23,16 @@ class BuiltInMethods:
     
     @staticmethod
     def get_list_methods():
-        """Retorna métodos disponíveis para listas"""
+        def _start_method(lst):
+            if not lst:
+                raise ValueError("Cannot call START on empty list")
+            return lst[0]
+        
+        def _end_method(lst):
+            if not lst:
+                raise ValueError("Cannot call END on empty list")
+            return lst[-1]
+        
         return {
             "APPEND": lambda lst, item: (lst.append(item), lst)[1],
             "POP": lambda lst, idx=-1: lst.pop(idx),
@@ -40,11 +46,12 @@ class BuiltInMethods:
             "COUNT": lambda lst, item: lst.count(item),
             "COPY": lambda lst: lst.copy(),
             "CONTAINS": lambda lst, item: "TRUE" if item in lst else "FALSE",
+            "START": _start_method,
+            "END": _end_method,
         }
     
     @staticmethod
     def get_dict_methods():
-        """Retorna métodos disponíveis para dicionários"""
         return {
             "KEYS": lambda d: list(d.keys()),
             "VALUES": lambda d: list(d.values()),
@@ -55,13 +62,12 @@ class BuiltInMethods:
             "UPDATE": lambda d, other: (d.update(other), d)[1],
             "LENGTH": lambda d: len(d),
             "COPY": lambda d: d.copy(),
-            "CONTAINS": lambda d, key: 1 if key in d else 0,
+            "CONTAINS": lambda d, key: "TRUE" if key in d else "FALSE",
             "REMOVE": lambda d, key: (d.pop(key, None), d)[1],
         }
     
     @staticmethod
     def get_int_methods():
-        """Retorna métodos disponíveis para inteiros"""
         return {
             "ABS": lambda n: abs(n),
             "STR": lambda n: str(n),
@@ -74,7 +80,6 @@ class BuiltInMethods:
     
     @staticmethod
     def get_float_methods():
-        """Retorna métodos disponíveis para floats"""
         return {
             "ABS": lambda n: abs(n),
             "STR": lambda n: str(n),
@@ -86,7 +91,6 @@ class BuiltInMethods:
     
     @staticmethod
     def get_bool_methods():
-        """Retorna métodos disponíveis para booleanos"""
         return {
             "STR": lambda b: "TRUE" if b else "FALSE",
             "INT": lambda b: 1 if b else 0,
@@ -94,25 +98,11 @@ class BuiltInMethods:
     
     @staticmethod
     def call_method(base_value, method_name, args, token, globals_dict):
-        """
-        Executa um método em um valor base
-        
-        Args:
-            base_value: O valor sobre o qual o método será chamado
-            method_name: Nome do método
-            args: Lista de argumentos
-            token: Token para mensagens de erro
-            globals_dict: Dicionário global para contexto de erro
-        
-        Returns:
-            O resultado da execução do método
-        """
         from MowErrors import ThrowNameError, ThrowTypeError, ThrowRuntimeError
         
         method_dict = None
         value_type = "UNKNOWN"
         
-        # Determinar tipo e obter métodos disponíveis
         if isinstance(base_value, str):
             method_dict = BuiltInMethods.get_string_methods()
             value_type = "STR"

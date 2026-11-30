@@ -1,0 +1,14 @@
+INT a = 10;
+INT b = 3;
+INT result = a % b;
+
+PRINTL("10 % 3 = ");
+PRINTL(result);
+
+PRINTL("17 % 5 = ");
+PRINTL(17 % 5);
+
+FLOAT c = 15.5;
+FLOAT d = 4.0;
+PRINTL("15.5 % 4.0 = ");
+PRINTL(c % d);

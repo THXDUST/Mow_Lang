@@ -1,0 +1,53 @@
+STR a = READ("Insert a number: ");
+INT b = INT(a);
+
+LIST stack = [b];
+PRINTL(stack.END());
+
+IF (stack[0] > -1) {
+  WHILE (stack[0] > 0) {
+    stack = stack.APPEND(stack.POP()-2);
+    PRINTL(stack.END());
+  }
+} ELSE {
+  WHILE (stack[0] < 0) {
+    stack = stack.APPEND(stack.POP()+2);
+    PRINTL(stack.END());
+  }
+}
+
+IF (stack[0] == 0){
+  PRINTL("Even.");
+} ELSE {
+  PRINTL("Odd.");
+}
+
+EXIT();
+
+/* EXPECTED OUTPUT AS IS:
+USING "1" AS INPUT:
+Insert a number: 1
+1.0
+-1.0
+Odd.
+
+USING "10" AS INPUT:
+Insert a number: 10
+10.0
+8.0
+6.0
+4.0
+2.0
+0.0
+Even.
+
+USING "-10" AS INPUT:
+Insert a number: -10
+-10
+-8
+-6
+-4
+-2
+0
+Even.
+*/

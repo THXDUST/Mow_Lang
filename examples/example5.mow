@@ -1,0 +1,56 @@
+LIST stack = [];
+
+PRINTL("Inserting 10...");
+stack = stack.APPEND(10);
+PRINTL("-");
+
+PRINTL("Storing 10...");
+INT a = stack.POP();
+
+PRINTL("-");
+PRINTL("Pushing 20...");
+stack = [20];
+PRINTL("-");
+
+PRINTL("Storing 20...");
+INT b = stack.POP();
+
+PRINTL("-");
+PRINTL("Pushing 35 and 15...");
+stack = [35, 15];
+PRINTL("-");
+
+PRINTL("Loading 10 and 20...");
+stack = stack.APPEND(a);
+stack = stack.APPEND(b);
+PRINTL("-");
+
+PRINTL("Adding 20 and 10...");
+stack = stack.APPEND(stack.POP() + stack.POP());
+PRINTL("-");
+
+// Should print 30
+PRINTL("Result: "+stack[-1]+"\n-");
+
+// Break point, it activates if given --debug in cli
+BREAKPOINT();
+EXIT();
+
+/* EXPECTED OUTPUT AS IS:
+Inserting 10...
+-
+Storing 10...
+-
+Pushing 20...
+-
+Storing 20...
+-
+Pushing 35 and 15...
+-
+Loading 10 and 20...
+-
+Adding 20 and 10...
+-
+Result: 30
+-
+*/

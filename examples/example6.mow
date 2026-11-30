@@ -1,0 +1,62 @@
+PRINTL("Importing MATH module");
+IMPORT("MATH");
+
+LIST stack = [];
+PRINTL("-");
+
+stack.APPEND(10);
+stack.APPEND(5);
+stack.APPEND(stack.POP() + stack.POP());
+PRINTL("Result of 10 + 5: " + stack.POP());
+
+stack.APPEND(-7);
+stack.APPEND(MATH.NEG(stack.POP()));
+PRINTL("Negative of -7: " + stack.POP());
+
+stack.APPEND(3);
+stack.APPEND(MATH.INC(stack.POP()));
+PRINTL("Increment of 3: " + stack.POP());
+
+stack.APPEND(10);
+stack.APPEND(MATH.DEC(stack.POP()));
+PRINTL("Decrement of 10: " + stack.POP());
+
+stack.APPEND(9);
+stack.APPEND(MATH.SQRT(stack.POP()));
+PRINTL("Square root of 9: " + stack.POP());
+
+stack.APPEND(-15);
+stack.APPEND(MATH.ABS(stack.POP()));
+PRINTL("Absolute value of -15: " + stack.POP());
+
+stack.APPEND(8);
+stack.APPEND(5);
+stack.APPEND(MATH.MAX(stack.POP(), stack.POP()));
+PRINTL("Maximum value between 8 and 5: " + stack.POP());
+
+stack.APPEND(2);
+stack.APPEND(3);
+stack.APPEND(MATH.MIN(stack.POP(), stack.POP()));
+PRINTL("Minimum value between 3 and 2: " + stack.POP());
+
+stack.APPEND(9);
+stack.APPEND(MATH.SQRT(stack.POP()));
+PRINTL("Sqaure root of 9: " + stack.POP());
+
+PRINTL("Remainder of dividing 5 by 3: " + 5 % 3);
+EXIT(0);
+
+/* EXPECTED OUTPUT AS IS:
+Importing MATH module
+-
+Result of 10 + 5: 15
+Negative of -7: 7
+Increment of 3: 4
+Decrement of 10: 9
+Square root of 9: 3.0
+Absolute value of -15: 15
+Maximum value between 8 and 5: 8
+Minimum value between 3 and 2: 2
+Sqaure root of 9: 3.0
+Remainder of dividing 5 by 3: 2
+*/

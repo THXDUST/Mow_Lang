@@ -1,0 +1,3 @@
+LABEL("start");
+PRINTL("Loop iteration");
+GOTO("start");

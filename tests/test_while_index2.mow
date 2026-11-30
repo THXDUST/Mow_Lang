@@ -1,0 +1,10 @@
+LIST myList = [5];
+PRINTL(myList[0]); // [5]
+
+WHILE (myList[0] > 0) {
+    PRINTL(myList[0]); // [5] [3] [1]
+    myList[0] = myList[0] - 2;
+    PRINTL(myList[0]); [3] [1] [-1]
+}
+
+PRINTL("Loop ended");

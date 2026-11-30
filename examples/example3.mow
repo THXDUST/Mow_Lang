@@ -1,0 +1,41 @@
+PRINTL("Initializing with values 10 and 5");
+LIST stack = [];
+INT a = 5;
+INT b = 10;
+
+// This is a comment
+stack = stack.APPEND(a + b);
+PRINTL("Sum: "+stack[0]);
+
+stack = stack.APPEND(stack.POP() - 20);
+PRINTL("Difference: "+stack[0]);
+
+stack = stack.APPEND(stack.POP() * 2);
+PRINTL("Product: "+stack[0]);
+
+stack = stack.APPEND(stack.POP() / -2);
+PRINTL("Quotient: "+stack[0]);
+
+stack = [10];
+stack = stack.APPEND(stack.POP() % 3);
+PRINTL("Modulus: "+stack[0]);
+
+stack = [3];
+stack = stack.APPEND(stack.POP() ^ 2);
+
+PRINTL("Exponent: "+stack[0]);
+PRINTL("\n\nHey, this is the end of the code!");
+EXIT(0);
+
+/* EXPECTED OUTPUT AS IS:
+Initializing with values 10 and 5
+Sum: 15
+Difference: -5
+Product: -10
+Quotient: 5.0
+Modulus: 1
+Exponent: 9
+
+
+Hey, this is the end of the code!
+*/

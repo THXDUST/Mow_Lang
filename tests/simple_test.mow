@@ -1,4 +1,4 @@
-// Teste simples de métodos
+// Simple test with methods
 STR text = "hello";
 PRINTL(text.UPPER());
 

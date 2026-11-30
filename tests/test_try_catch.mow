@@ -1,0 +1,111 @@
+// Test TRY-CATCH-FINALLY Exception Handling System
+
+PRINTL("=== TEST 1: Basic TRY-CATCH ===");
+TRY {
+    PRINTL("In TRY block");
+    THROW RuntimeException("This is a test exception");
+    PRINTL("This should not print");
+} CATCH (RuntimeException e) {
+    PRINTL("Caught RuntimeException: " + e);
+}
+PRINTL("After TRY-CATCH");
+
+PRINTL("\n=== TEST 2: TRY-FINALLY (no exception) ===");
+TRY {
+    PRINTL("TRY block executed");
+} FINALLY {
+    PRINTL("FINALLY block always executes");
+}
+
+PRINTL("\n=== TEST 3: TRY-CATCH-FINALLY ===");
+TRY {
+    PRINTL("Throwing exception...");
+    THROW ValueError("Invalid value");
+} CATCH (ValueError e) {
+    PRINTL("Caught: " + e);
+} FINALLY {
+    PRINTL("Cleanup in FINALLY");
+}
+
+PRINTL("\n=== TEST 4: Multiple CATCH blocks ===");
+TRY {
+    THROW TypeError("Type mismatch");
+} CATCH (ValueError e) {
+    PRINTL("This won't match");
+} CATCH (TypeError e) {
+    PRINTL("Caught TypeError: " + e);
+} CATCH (Exception e) {
+    PRINTL("This is a fallback");
+}
+
+PRINTL("\n=== TEST 5: CATCH without variable ===");
+TRY {
+    THROW CustomError("Custom exception");
+} CATCH (CustomError) {
+    PRINTL("Caught CustomError (no variable)");
+}
+
+PRINTL("\n=== TEST 6: Exception in function ===");
+FUNCTION INT divide(a: INT, b: INT) {
+    IF (b == 0) {
+        THROW DivisionByZeroError("Cannot divide by zero");
+    }
+    RETURN a / b;
+}
+
+TRY {
+    INT result = divide(10, 0);
+    PRINTL("Result: " + result);
+} CATCH (DivisionByZeroError e) {
+    PRINTL("Error in divide: " + e);
+}
+
+PRINTL("\n=== TEST 7: Nested TRY-CATCH ===");
+TRY {
+    PRINTL("Outer TRY");
+    TRY {
+        PRINTL("Inner TRY");
+        THROW InnerException("From inner block");
+    } CATCH (InnerException e) {
+        PRINTL("Caught in inner: " + e);
+    }
+    PRINTL("Back to outer TRY");
+    THROW OuterException("From outer block");
+} CATCH (OuterException e) {
+    PRINTL("Caught in outer: " + e);
+}
+
+PRINTL("\n=== TEST 8: FINALLY with exception ===");
+INT counter = 0;
+TRY {
+    counter = counter + 1;
+    THROW TestException("Test");
+} CATCH (TestException e) {
+    counter = counter + 10;
+    PRINTL("Exception caught, counter: " + counter);
+} FINALLY {
+    counter = counter + 100;
+    PRINTL("FINALLY executed, counter: " + counter);
+}
+PRINTL("Final counter value: " + counter);
+
+PRINTL("\n=== TEST 9: Generic Exception catch ===");
+TRY {
+    THROW AnyException("Any error");
+} CATCH (Exception e) {
+    PRINTL("Caught with generic Exception: " + e);
+}
+
+PRINTL("\n=== TEST 10: TRY with variables ===");
+TRY {
+    INT x = 10;
+    INT y = 5;
+    PRINTL("x = " + x + ", y = " + y);
+    IF (x > y) {
+        THROW ComparisonException("x is greater than y");
+    }
+} CATCH (ComparisonException e) {
+    PRINTL("Comparison failed: " + e);
+}
+
+PRINTL("\n=== All TRY-CATCH-FINALLY tests completed! ===");

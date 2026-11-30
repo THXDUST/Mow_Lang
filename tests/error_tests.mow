@@ -1,0 +1,106 @@
+// ============================================
+// ERROR TESTING SUITE FOR MOWLANG
+// Each test should be run separately
+// Comment/uncomment sections to test
+// ============================================
+
+PRINTL("=== ERROR TESTS ===");
+PRINTL("Uncomment ONE test at a time to verify error handling");
+PRINTL("");
+
+// ============================================
+// ERROR TEST 1: Undefined Variable
+// ============================================
+// PRINTL("--- Error Test 1: Undefined Variable ---");
+// PRINTL(undefinedVar);
+
+// ============================================
+// ERROR TEST 2: Type Mismatch
+// ============================================
+// PRINTL("--- Error Test 2: Type Mismatch ---");
+// INT x = "not a number";
+
+// ============================================
+// ERROR TEST 3: Division by Zero
+// ============================================
+// PRINTL("--- Error Test 3: Division by Zero ---");
+// INT result = 10 / 0;
+
+// ============================================
+// ERROR TEST 4: Index Out of Range
+// ============================================
+// PRINTL("--- Error Test 4: Index Out of Range ---");
+// LIST arr = [1, 2, 3];
+// PRINTL(arr[10]);
+
+// ============================================
+// ERROR TEST 5: Key Not Found in Dict
+// ============================================
+// PRINTL("--- Error Test 5: Key Not Found ---");
+// DICT d = {"a": 1, "b": 2};
+// PRINTL(d["z"]);
+
+// ============================================
+// ERROR TEST 6: Calling Undefined Function
+// ============================================
+// PRINTL("--- Error Test 6: Undefined Function ---");
+// undefinedFunction();
+
+// ============================================
+// ERROR TEST 7: Wrong Number of Arguments
+// ============================================
+// PRINTL("--- Error Test 7: Wrong Argument Count ---");
+// FUNCTION INT test(INT x, INT y) {
+//     RETURN(x + y);
+// }
+// INT result = test(5);
+
+// ============================================
+// ERROR TEST 8: Modifying CONST
+// ============================================
+// PRINTL("--- Error Test 8: Modifying CONST ---");
+// INT CONST CONSTANT = 42;
+// CONSTANT = 99;
+
+// ============================================
+// ERROR TEST 9: Invalid GOTO Label
+// ============================================
+// PRINTL("--- Error Test 9: Invalid GOTO ---");
+// GOTO("nonexistentLabel");
+
+// ============================================
+// ERROR TEST 10: Break Outside Loop
+// ============================================
+// PRINTL("--- Error Test 10: Break Outside Loop ---");
+// BREAK;
+
+// ============================================
+// ERROR TEST 11: Continue Outside Loop
+// ============================================
+// PRINTL("--- Error Test 11: Continue Outside Loop ---");
+// CONTINUE;
+
+// ============================================
+// ERROR TEST 12: Return Outside Function
+// ============================================
+// PRINTL("--- Error Test 12: Return Outside Function ---");
+// RETURN(42);
+
+// ============================================
+// ERROR TEST 13: Invalid Operation on Types
+// ============================================
+// PRINTL("--- Error Test 13: Invalid Type Operation ---");
+// STR s = "hello";
+// LIST result = s * [1, 2, 3];
+
+// ============================================
+// ERROR TEST 14: Recursive Depth Limit
+// ============================================
+// PRINTL("--- Error Test 14: Stack Overflow ---");
+// FUNCTION INT infiniteRecursion(INT n) {
+//     RETURN(infiniteRecursion(n + 1));
+// }
+// infiniteRecursion(0);
+
+PRINTL("No errors - all tests commented out");
+PRINTL("Uncomment ONE test at a time to verify error handling");

@@ -1,0 +1,3 @@
+LIST myList = [5];
+FLOAT x = myList[0];
+PRINTL(x);

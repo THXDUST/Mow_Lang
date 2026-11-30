@@ -1,0 +1,7 @@
+LIST nums = [10, 20, 30];
+PRINTL("Original list: " + nums);
+PRINTL("Length: " + nums.LENGTH());
+PRINTL("First element (START): " + nums.START());
+PRINTL("Last element (END): " + nums.END());
+nums.APPEND(40);
+PRINTL("After APPEND(40): " + nums);

@@ -59,7 +59,7 @@ class Token:
 
 class Stack:
     def __init__(self, Hash_Size: int, Line: int, Globals: dict, Token: Token):
-        from MowErrors import ThrowNameError, ThrowValueError, ThrowTypeError, ThrowNotImplementedError, ThrowRuntimeError, ThrowSyntaxError
+        from MowErrors import ThrowRuntimeError
         from MowDebug import MowLangWarning
 
         if not Globals["VARIABLES"]["StackDeprecationNoWarnings"].value:
@@ -193,3 +193,14 @@ class Instance:
     def __repr__(self):
         attrs_str = ', '.join([f"{k}={v}" for k, v in self.attributes.items()])
         return f"Instance of {self.class_def.name} ({attrs_str})"
+
+class MowException(Exception):
+    """Base exception class for MowLang exceptions that can be caught with TRY-CATCH"""
+    def __init__(self, exception_type: str, message: str, token: Token = None):
+        self.exception_type = exception_type
+        self.message = message
+        self.token = token
+        super().__init__(f"{exception_type}: {message}")
+    
+    def __repr__(self):
+        return f"MowException({self.exception_type}: {self.message})"

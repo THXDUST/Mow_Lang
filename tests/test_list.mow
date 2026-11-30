@@ -1,0 +1,8 @@
+LIST stack = [];
+stack = stack.APPEND(5);
+PRINTL("After append:");
+PRINTL(stack);
+PRINTL("POP result:");
+PRINTL(stack.POP());
+PRINTL("After pop:");
+PRINTL(stack);

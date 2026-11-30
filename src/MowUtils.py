@@ -1,4 +1,4 @@
-import codecs, re, os
+import codecs, re, os, sys
 from copy import deepcopy
 from MowErrors import ThrowNameError, ThrowRuntimeError, ThrowNotImplementedError, ThrowSyntaxError, ThrowTypeError, ThrowValueError
 from MowTypes import Token, Variable, Function, Class, Label
@@ -6,8 +6,9 @@ from MowMethods import BuiltInMethods
 
 datatypes = ["VOID", "LIST", "DICT", "INT", "FLOAT", "BOOL", "STR", "CHAR"]
 
-keywords = ["PRINT", "PRINTL", "EXIT", "LABEL", "FUNCTION", "GOTO", "RETURN", "CLASS", "FOR", "WHILE", "BREAK", "CONTINUE", "BREAKPOINT", "DEFINE", "READ"]
-#              0        1        2        3         4         5        6         7       8       9       10         11           12          13       14
+# Added IMPORT, EVAL, TRY, CATCH, FINALLY, THROW keywords
+keywords = ["PRINT", "PRINTL", "EXIT", "LABEL", "FUNCTION", "GOTO", "RETURN", "CLASS", "FOR", "WHILE", "BREAK", "CONTINUE", "BREAKPOINT", "DEFINE", "READ", "IF", "ELSE", "ELSEIF", "IMPORT", "EVAL", "TRY", "CATCH", "FINALLY", "THROW"]
+#              0        1        2        3         4         5        6         7       8       9       10         11           12          13       14     15     16       17        18       19     20      21        22        23
 
 DEPTH = 0
 
@@ -16,20 +17,32 @@ def CallFunction(func_name: str, args: list, token: Token, Globals: dict) -> any
     Helper to call a function from within EvalExpr and return result.
     This is needed because we need proper state management.
     """
+    # allow registering Python callables directly in GLOBALS["FUNCTIONS"]
+    if callable(func_name):
+        try:
+            return func_name(*args)
+        except Exception as e:
+            ThrowRuntimeError(f"Error calling builtin function: {str(e)}", token, Globals)
+
     if func_name not in Globals.get("FUNCTIONS", {}):
         ThrowNameError(f"Function '{func_name}' not defined", token, Globals)
-    
+
     func = Globals["FUNCTIONS"][func_name]
-    
-    # Save old state
+
+    # support direct Python callables stored in GLOBALS["FUNCTIONS"]
+    if callable(func):
+        try:
+            return func(*args)
+        except Exception as e:
+            ThrowRuntimeError(f"Error calling builtin function: {str(e)}", token, Globals)
+
     old_globals_vars = deepcopy(Globals["VARIABLES"])
     old_in_func = Globals.get("_in_function", False)
     Globals["VARIABLES"] = {}
     retval = None
-    restore_state = True  # Track whether we should restore state
+    restore_state = True
     
     try:
-        # Set up parameters
         for idx, p in enumerate(func.parameters):
             pname = p.name
             ptype = p.type or "*"
@@ -44,35 +57,26 @@ def CallFunction(func_name: str, args: list, token: Token, Globals: dict) -> any
             
             SetVariable(Globals, pname, aval, False, ptype, token.line, token.char_pos, token)
         
-        # Execute function body
         body_tokens = func.body.copy()
         body_tokens.append(Token("EOF", None, token.line, token.char_pos))
         
         Globals["_in_function"] = True
         try:
-            # We need to call the Run function from mowlang
-            # But we have to be careful to use a fresh context
-            # Import here to avoid circular imports at module load time
             import sys
             if 'mowlang' in sys.modules:
                 mowlang = sys.modules['mowlang']
-                # Call Run with custom GLOBALS to use our modified dictionary
                 mowlang.Run(body_tokens, custom_GLOBALS=Globals)
             else:
-                # Fallback if mowlang not yet loaded
                 from mowlang import Run
                 Run(body_tokens, custom_GLOBALS=Globals)
         except Exception as exc:
-            # Check if it's a ReturnException
             if type(exc).__name__ == "ReturnException":
                 retval = getattr(exc, 'value', None)
-                restore_state = True  # Still restore after function returns
+                restore_state = True
             else:
-                # Some other error - restore globals and re-raise
                 restore_state = True
                 raise
     finally:
-        # Always restore globals after function execution
         if restore_state:
             Globals["VARIABLES"] = old_globals_vars
             Globals["_in_function"] = old_in_func
@@ -83,22 +87,81 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
     if len(Tokens) == 0:
         return None
     
-    # --- Pre-process: Handle function calls in expressions (e.g testB(6)) ---
-    # Build a new list to avoid modifying while iterating
+    processed_any = True
+    while processed_any:
+        processed_any = False
+        i = 0
+        while i < len(Tokens) - 3:
+            if (Tokens[i].type == "identifier" and 
+                i + 1 < len(Tokens) and Tokens[i + 1].type == "left_bracket"):
+                
+                var_name = Tokens[i].aux
+                bracket_start = i + 1
+                
+                bracket_depth = 1
+                bracket_end = bracket_start + 1
+                while bracket_end < len(Tokens) and bracket_depth > 0:
+                    if Tokens[bracket_end].type == "left_bracket":
+                        bracket_depth += 1
+                    elif Tokens[bracket_end].type == "right_bracket":
+                        bracket_depth -= 1
+                    bracket_end += 1
+                
+                if bracket_depth == 0:
+                    index_tokens = Tokens[bracket_start + 1:bracket_end - 1]
+                    index_value = EvalExpr(index_tokens, Globals, Lines) if index_tokens else None
+                    
+                    if var_name in Globals["VARIABLES"]:
+                        container = Globals["VARIABLES"][var_name].value
+                        orig_token = Tokens[i]
+                        
+                        try:
+                            if isinstance(container, list):
+                                result = container[int(index_value)]
+                            elif isinstance(container, dict):
+                                result = container[str(index_value) if not isinstance(index_value, str) else index_value]
+                            else:
+                                ThrowTypeError(f"Cannot index type {type(container).__name__}", orig_token, Globals)
+                        except (IndexError, KeyError) as e:
+                            ThrowRuntimeError(f"Index/Key error: {str(e)}", orig_token, Globals)
+                        except Exception as e:
+                            ThrowRuntimeError(f"Error during indexing: {str(e)}", orig_token, Globals)
+                        
+                        num_to_remove = bracket_end - i
+                        for _ in range(num_to_remove):
+                            Tokens.pop(i)
+
+                        if isinstance(result, str):
+                            Tokens.insert(i, Token("string_literal", result, orig_token.line, orig_token.char_pos))
+                        elif isinstance(result, (int, float)):
+                            Tokens.insert(i, Token("numeric_literal", result, orig_token.line, orig_token.char_pos))
+                        elif isinstance(result, list):
+                            Tokens.insert(i, Token("list_literal", result, orig_token.line, orig_token.char_pos))
+                        elif isinstance(result, dict):
+                            Tokens.insert(i, Token("dict_literal", result, orig_token.line, orig_token.char_pos))
+                        elif result is None:
+                            Tokens.insert(i, Token("empty", None, orig_token.line, orig_token.char_pos))
+                        else:
+                            Tokens.insert(i, Token("identifier", str(result), orig_token.line, orig_token.char_pos, 0, result))
+
+                        processed_any = True
+                        break
+                    else:
+                        ThrowNameError(f"Variable '{var_name}' not defined", Tokens[i], Globals)
+            i += 1
     new_tokens = []
     i = 0
     while i < len(Tokens):
-        # Check for function call pattern: identifier(...)
+        # Accept either registered function names (identifier or keyword) or identifier tokens whose aux is a Python callable
         if (i < len(Tokens) - 1 and 
-            Tokens[i].type == "identifier" and 
+            Tokens[i].type in ("identifier", "keyword") and 
             Tokens[i + 1].type == "left_parenthesis" and
-            Tokens[i].aux in Globals.get("FUNCTIONS", {})):
-            
+            (callable(Tokens[i].aux) or Tokens[i].aux in Globals.get("FUNCTIONS", {}))):
             func_name_token = Tokens[i]
             func_name = func_name_token.aux
-            i += 2  # Skip identifier and left_paren
-            
-            # Extract arguments until matching right_paren
+
+            i += 2
+
             args_tokens = []
             paren_depth = 1
             while i < len(Tokens) and paren_depth > 0:
@@ -112,8 +175,7 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
                 else:
                     args_tokens.append(Tokens[i])
                 i += 1
-            
-            # Parse arguments
+
             args = []
             if args_tokens:
                 current_arg = []
@@ -133,13 +195,20 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
                         current_arg.append(tok)
                 if current_arg:
                     args.append(EvalExpr(current_arg, Globals, Lines))
-            
-            # Call function
-            retval = CallFunction(func_name, args, func_name_token, Globals)
-            
-            # Add result token
+
+            # If token.aux is a Python callable, call it directly
+            if callable(func_name):
+                try:
+                    retval = func_name(*args)
+                except Exception as e:
+                    ThrowRuntimeError(f"Error calling builtin function: {str(e)}", func_name_token, Globals)
+            else:
+                retval = CallFunction(func_name, args, func_name_token, Globals)
+
             if isinstance(retval, str):
                 new_tokens.append(Token("string_literal", retval, func_name_token.line, func_name_token.char_pos))
+            elif isinstance(retval, bool):
+                new_tokens.append(Token("boolean_literal", retval, func_name_token.line, func_name_token.char_pos))
             elif isinstance(retval, (int, float)):
                 new_tokens.append(Token("numeric_literal", retval, func_name_token.line, func_name_token.char_pos))
             elif isinstance(retval, list):
@@ -154,10 +223,9 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
             new_tokens.append(Tokens[i])
             i += 1
     
-    Tokens[:] = new_tokens  # Update original list in place
-    
-    # --- Pre-process: Handle method calls on literals/expressions ---
+    Tokens[:] = new_tokens
     processed_any = True
+
     while processed_any:
         processed_any = False
         i = 0
@@ -242,14 +310,26 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
                     if current_arg:
                         args.append(EvalExpr(current_arg, Globals, Lines))
                 
-                result = BuiltInMethods.call_method(base_value, method_name, args, base_token, Globals)
+                # If base_value is a module-like object with attributes, prefer those
+                if hasattr(base_value, "attributes") and method_name in base_value.attributes:
+                    try:
+                        method_callable = base_value.attributes[method_name]
+                        if args:
+                            result = method_callable(*args)
+                        else:
+                            result = method_callable()
+                    except TypeError as e:
+                        ThrowRuntimeError(f"Error calling module method '{method_name}': {str(e)}", base_token, Globals)
+                    except Exception as e:
+                        ThrowRuntimeError(f"Error executing module method '{method_name}': {str(e)}", base_token, Globals)
+                else:
+                    result = BuiltInMethods.call_method(base_value, method_name, args, base_token, Globals)
                 
                 num_to_remove = j - i + 1
                 for _ in range(num_to_remove):
                     if i < len(Tokens):
                         Tokens.pop(i)
                 
-                # Insert result as new token
                 if isinstance(result, str):
                     Tokens.insert(i, Token("string_literal", result, base_token.line, base_token.char_pos))
                 elif isinstance(result, (int, float)):
@@ -273,12 +353,7 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
     while i < len(Tokens):
         t = Tokens[i]
 
-        if (
-            t.type == "identifier"
-            and i + 2 < len(Tokens)
-            and Tokens[i + 1].type == "dot"
-            and Tokens[i + 2].type == "identifier"
-        ):
+        if (t.type == "identifier" and i + 2 < len(Tokens) and Tokens[i + 1].type == "dot" and Tokens[i + 2].type == "identifier"):
             base_name = t.value
             member_name = Tokens[i + 2].value
 
@@ -427,7 +502,17 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
                         ThrowTypeError("READ prompt must be a string", Tokens[0], Globals)
 
                 try:
-                    res = input(prompt if prompt is not None else "")
+                    try:
+                        if prompt is not None:
+                            sys.stdout.write(str(prompt))
+                            sys.stdout.flush()
+                    except Exception:
+                        pass
+                    line = sys.stdin.readline()
+                    if line is None:
+                        res = ""
+                    else:
+                        res = line.rstrip('\r\n')
                 except Exception as e:
                     ThrowRuntimeError(f"Error reading input: {str(e)}", Tokens[0], Globals)
 
@@ -464,6 +549,9 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
     def get_value(token: Token, idx: int = None, tokens: list[Token] = None):
         if token.type in ["numeric_literal", "string_literal", "list_literal", "dict_literal"]:
             return token.value
+        
+        if token.type == "boolean_literal":
+            return token.value == "TRUE"  # Convert to Python bool
 
         if token.type == "identifier":
             if token.aux and not isinstance(token.aux, str):
@@ -479,11 +567,67 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
     if len(Tokens) == 1:
         return get_value(Tokens[0])
 
+    # Pre-process unary NOT (!) operator
+    processed_not = True
+    while processed_not:
+        processed_not = False
+        i = 0
+        while i < len(Tokens):
+            # Look for ! operator
+            if (Tokens[i].type == "logical_operator" and 
+                (Tokens[i].aux == "!" or Tokens[i].value == "!")):
+                # Check if next token is available
+                if i + 1 < len(Tokens):
+                    next_tok = Tokens[i + 1]
+                    # Handle ! followed by parenthesis (e.g., !(a && b))
+                    if next_tok.type in ("left_paren", "left_parenthesis"):
+                        paren_depth = 1
+                        end_paren = i + 2
+                        while end_paren < len(Tokens) and paren_depth > 0:
+                            if Tokens[end_paren].type in ("left_paren", "left_parenthesis"):
+                                paren_depth += 1
+                            elif Tokens[end_paren].type in ("right_paren", "right_parenthesis"):
+                                paren_depth -= 1
+                            end_paren += 1
+                        
+                        if paren_depth == 0:
+                            # Evaluate the expression inside parentheses
+                            inner_tokens = Tokens[i + 2:end_paren - 1]
+                            inner_result = EvalExpr(inner_tokens, Globals, Lines)
+                            # Apply NOT
+                            not_result = 1 if not inner_result else 0
+                            
+                            # Replace tokens with result
+                            num_to_remove = end_paren - i
+                            for _ in range(num_to_remove):
+                                Tokens.pop(i)
+                            
+                            # Insert result token
+                            Tokens.insert(i, Token("numeric_literal", not_result, next_tok.line, next_tok.char_pos))
+                            processed_not = True
+                            break
+                    # Handle ! followed by identifier or value
+                    elif next_tok.type in ("identifier", "boolean_literal", "numeric_literal"):
+                        val = get_value(next_tok)
+                        not_result = 1 if not val else 0
+                        
+                        # Remove ! and operand
+                        Tokens.pop(i)  # Remove !
+                        Tokens.pop(i)  # Remove operand
+                        
+                        # Insert result
+                        Tokens.insert(i, Token("numeric_literal", not_result, next_tok.line, next_tok.char_pos))
+                        processed_not = True
+                        break
+            i += 1
+
     operators = {
         '+': 1, '-': 1,
         '*': 2, '/': 2,
-        '^': 3,
-        '<': 0, '>': 0, '==': 0, '!=': 0, '<=': 0, '>=': 0
+        '%': 3,
+        '^': 4,
+        '<': 0, '>': 0, '==': 0, '!=': 0, '<=': 0, '>=': 0,
+        '&&': -1, '||': -2
     }
 
     output = []
@@ -493,7 +637,7 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
         if token.type == "whitespace":
             continue
 
-        if token.type in ["numeric_literal", "string_literal", "list_literal", "dict_literal", "identifier"]:
+        if token.type in ["numeric_literal", "string_literal", "list_literal", "dict_literal", "identifier", "boolean_literal"]:
             val = None
             try:
                 val = get_value(token, idx, Tokens)
@@ -505,6 +649,8 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
                 output.append(Token("string_literal", val, token.line, token.char_pos))
             elif isinstance(val, (int, float)):
                 output.append(Token("numeric_literal", val, token.line, token.char_pos))
+            elif isinstance(val, bool):
+                output.append(Token("boolean_literal", val, token.line, token.char_pos))
             elif isinstance(val, list):
                 output.append(Token("list_literal", val, token.line, token.char_pos))
             elif isinstance(val, dict):
@@ -514,17 +660,22 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
             else:
                 output.append(Token("identifier", token.value, token.line, token.char_pos, 0, val))
 
-        elif hasattr(token, "value") and token.value in operators:
+        elif (hasattr(token, "value") and token.value in operators) or (hasattr(token, "aux") and token.aux in operators):
+            # Get the operator value from either 'value' or 'aux'
+            op_val = token.value if hasattr(token, "value") and token.value in operators else token.aux
             while (
                 operator_stack
-                and hasattr(operator_stack[-1], "value")
-                and operator_stack[-1].value in operators
-                and (
-                    (token.value != "^" and operators[operator_stack[-1].value] >= operators[token.value])
-                    or (token.value == "^" and operators[operator_stack[-1].value] > operators[token.value])
-                )
+                and (hasattr(operator_stack[-1], "value") or hasattr(operator_stack[-1], "aux"))
+                and (operator_stack[-1].value in operators if hasattr(operator_stack[-1], "value") else operator_stack[-1].aux in operators)
             ):
-                output.append(operator_stack.pop())
+                stack_op = operator_stack[-1].value if hasattr(operator_stack[-1], "value") and operator_stack[-1].value in operators else operator_stack[-1].aux
+                if (
+                    (op_val != "^" and operators[stack_op] >= operators[op_val])
+                    or (op_val == "^" and operators[stack_op] > operators[op_val])
+                ):
+                    output.append(operator_stack.pop())
+                else:
+                    break
             operator_stack.append(token)
 
         elif token.type in ("left_paren", "left_parenthesis", "open_paren"):
@@ -544,7 +695,7 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
 
     stack = []
     for token in output:
-        if token.type in ["numeric_literal", "string_literal", "list_literal", "dict_literal", "identifier", "empty"]:
+        if token.type in ["numeric_literal", "string_literal", "list_literal", "dict_literal", "identifier", "empty", "boolean_literal"]:
             try:
                 stack.append(get_value(token))
             except OverflowError:
@@ -562,17 +713,35 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
             a = stack.pop()
 
             if isinstance(a, str) or isinstance(b, str):
-                if getattr(token, "value", None) == '+':
+                op = getattr(token, "value", None)
+                if op is None:
+                    op = getattr(token, "aux", None)
+                
+                if op == '+':
                     try:
                         stack.append(str(a) + str(b))
                     except Exception as e:
                         ThrowRuntimeError(f"Error during string concatenation: {str(e)}", token, Globals)
+                elif op == '==':
+                    stack.append(1 if str(a) == str(b) else 0)
+                elif op == '!=':
+                    stack.append(1 if str(a) != str(b) else 0)
+                elif op == '<':
+                    stack.append(1 if str(a) < str(b) else 0)
+                elif op == '>':
+                    stack.append(1 if str(a) > str(b) else 0)
+                elif op == '<=':
+                    stack.append(1 if str(a) <= str(b) else 0)
+                elif op == '>=':
+                    stack.append(1 if str(a) >= str(b) else 0)
                 else:
-                    ThrowTypeError("Invalid operation for strings", token, Globals)
+                    ThrowTypeError(f"Invalid operation '{op}' for strings", token, Globals)
                 continue
 
             try:
                 op = getattr(token, "value", None)
+                if op is None:
+                    op = getattr(token, "aux", None)
                 if op == '+':
                     stack.append(a + b)
                 elif op == '-':
@@ -583,6 +752,10 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
                     if b == 0:
                         ThrowRuntimeError("Division by zero", token, Globals)
                     stack.append(a / b)
+                elif op == '%':
+                    if b == 0:
+                        ThrowRuntimeError("Modulo by zero", token, Globals)
+                    stack.append(a % b)
                 elif op == '^':
                     stack.append(a ** b)
                 elif op == '<':
@@ -597,6 +770,12 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
                     stack.append(1 if a == b else 0)
                 elif op == '!=':
                     stack.append(1 if a != b else 0)
+                elif op == '&&':
+                    # AND: both operands must be non-zero/true
+                    stack.append(1 if (a and b) else 0)
+                elif op == '||':
+                    # OR: at least one operand must be non-zero/true
+                    stack.append(1 if (a or b) else 0)
                 else:
                     ThrowRuntimeError(f"Unknown operator '{op}'", token, Globals)
             except OverflowError:
@@ -613,9 +792,7 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
     return stack[0]
 
 def ClearWhitespace(Tokens: list[Token]) -> list[Token]:
-    from copy import copy
     tmpTokens:list[Token] = []
-
     for t in Tokens:
         if t.type != "whitespace":
             tmpTokens.append(t)
@@ -628,6 +805,10 @@ def SetVariable(Globals: dict, Name: str, Value: any, IsConst: bool, Type: str, 
 
         if Globals["VARIABLES"][Name].const:
             ThrowRuntimeError(f"Cannot reassign constant variable: {Name}", token, Globals)
+
+    # If Type is VOID and Value is non-None, infer type instead of failing
+    if (Type or "").upper() == "VOID" and Value is not None:
+        Type = "*"
 
     Value, _ = Convert(Value, Type, True, Line, CharPos, Globals, token)
     if Value is None:
@@ -685,10 +866,15 @@ def Validate(keyword:str, line:int=1, char_pos:int=1, Globals:dict={}, Lines:lis
 
     if keyword in keywords:
         return Token("keyword", keyword, line, char_pos, DEPTH, keyword)
-    elif keyword.isdecimal() or keyword.isnumeric() or re.match(r'^\d+\.\d+$', keyword):
+    elif re.match(r'^-?\d+$', keyword) or re.match(r'^-?\d+\.\d+$', keyword):
         return Token("numeric_literal", int(keyword) if '.' not in keyword else float(keyword), line, char_pos, DEPTH, keyword)
     elif (keyword.startswith("'") and keyword.endswith("'")) or (keyword.startswith('"') and keyword.endswith('"')):
-        return Token("string_literal", keyword[1:-1], line, char_pos, DEPTH, keyword)
+        string_content = keyword[1:-1]
+        try:
+            decoded_content = codecs.decode(string_content, 'unicode_escape')
+        except:
+            decoded_content = string_content
+        return Token("string_literal", decoded_content, line, char_pos, DEPTH, keyword)
     elif keyword == ';':
         return Token("semicolon", ';', line, char_pos, DEPTH, keyword)
     elif keyword in ['+', '-', '*', '/', '%', '^']:
@@ -721,6 +907,9 @@ def Validate(keyword:str, line:int=1, char_pos:int=1, Globals:dict={}, Lines:lis
         return Token("assignment_operator", keyword, line, char_pos, DEPTH, keyword)
     elif keyword == 'CONST':
         return Token("const", keyword, line, char_pos, DEPTH, keyword)
+    
+    elif keyword == 'STATIC':
+        return Token("static", keyword, line, char_pos, DEPTH, keyword)
     elif keyword in datatypes:
         return Token("data_type", keyword, line, char_pos, DEPTH, keyword)
     elif keyword in ["NULL", "NONE", "VOID"]:
@@ -733,9 +922,6 @@ def Validate(keyword:str, line:int=1, char_pos:int=1, Globals:dict={}, Lines:lis
     elif keyword == "}":
         DEPTH -= 1
         return Token("right_key", keyword, line, char_pos, DEPTH, keyword)
-    
-
-
     elif keyword.isspace() or keyword == '':
         return Token("whitespace", " ", line, char_pos, DEPTH, keyword)
     else:
@@ -755,9 +941,11 @@ def Convert(value: any, target_type: str, error: bool, line: int, char_pos: int,
     if target_type.upper() in ("NULL", "NONE", "VOID"):
         if value is None:
             return None, True
-        if error:
-            ThrowTypeError(f"Cannot assign non-None value to VOID type", token, globals)
-        return value, False
+        # If target_type is VOID and value is non-None, infer the type instead of failing
+        if not error:
+            return value, False
+        # Infer the type from value and return successfully
+        return value, True
 
     if target_type == "STR":
         if isinstance(value, str):
@@ -799,11 +987,9 @@ def Convert(value: any, target_type: str, error: bool, line: int, char_pos: int,
                     ThrowTypeError(f"Cannot convert STRING literal to INT", token, globals)
                 return value, False
             else:
-                # try to parse plain string input (e.g., from READ())
                 try:
                     return int(unq), True
                 except Exception:
-                    # fallback: treat as variable name lookup
                     if globals and unq in globals.get("VARIABLES", {}):
                         var_val = globals["VARIABLES"][unq].value
                         if isinstance(var_val, (int, float, str)):
@@ -817,7 +1003,7 @@ def Convert(value: any, target_type: str, error: bool, line: int, char_pos: int,
                                 elif isinstance(var_val, list):
                                     ThrowTypeError(f"Cannot convert LIST to INT", token, globals)
                                 else:
-                                    ThrowTypeError(f"Cannot convert NULL to INT")
+                                    ThrowTypeError(f"Cannot convert NULL to INT", token, globals)
                 if error:
                     ThrowTypeError(f"Cannot convert STRING to INT", token, globals)
                 return value, False
@@ -842,9 +1028,14 @@ def Convert(value: any, target_type: str, error: bool, line: int, char_pos: int,
                     ThrowTypeError(f"Cannot convert string literal to FLOAT", token, globals)
                 return value, False
             else:
+                try:
+                    return float(unq), True
+                except ValueError:
+                    pass
+                
                 if globals and unq in globals.get("VARIABLES", {}):
                     var_val = globals["VARIABLES"][unq].value
-                    if isinstance(var_val, int, float, str):
+                    if isinstance(var_val, (int, float, str)):
                         try:
                             if var_val == True: var_val = 1
                             elif var_val == False: var_val = 0
@@ -854,8 +1045,10 @@ def Convert(value: any, target_type: str, error: bool, line: int, char_pos: int,
                                 ThrowTypeError(f"Cannot convert DICT to FLOAT", token, globals)
                             elif isinstance(var_val, list):
                                 ThrowTypeError(f"Cannot convert LIST to FLOAT", token, globals)
+                            elif isinstance(var_val, str):
+                                ThrowTypeError(f"Cannot convert STRING to FLOAT", token, globals)
                             else:
-                                ThrowTypeError(f"Cannot convert NULL to FLOAT")
+                                ThrowTypeError(f"Cannot convert NULL to FLOAT", token, globals)
                 if error:
                     ThrowTypeError(f"Cannot convert STRING to FLOAT", token, globals)
                 return value, False
@@ -884,8 +1077,15 @@ def Convert(value: any, target_type: str, error: bool, line: int, char_pos: int,
                     ThrowTypeError(f"Cannot convert STRING to BOOL", token, globals)
                 return value, False
         elif isinstance(value, int):
-            if error:
-                ThrowTypeError(f"Cannot convert INT to BOOL", token, globals)
+            # Allow 0 and 1 to convert to BOOL (from logical operators)
+            if value == 0:
+                return False, True
+            elif value == 1:
+                return True, True
+            else:
+                if error:
+                    ThrowTypeError(f"Cannot convert INT to BOOL (only 0 and 1 allowed)", token, globals)
+                return value, False
         elif isinstance(value, float):
             if error:
                 ThrowTypeError(f"Cannot convert FLOAT to BOOL", token, globals)
@@ -1016,7 +1216,10 @@ def PrintTable(data):
     for row in str_data:
         print(fmt.format(*row))
 
-def TriggerBreakpoint(Token: Token, Globals: dict):
+def TriggerBreakpoint(Token: Token, Globals: dict, Break: bool):
+    if not Break:
+        return
+    
     dataVars = [
         ["Name", "Value", "Is Const", "Type"],
         *[[Globals["VARIABLES"][v].name, Globals["VARIABLES"][v].value, Globals["VARIABLES"][v].const, Globals["VARIABLES"][v].type] for v in Globals["VARIABLES"].keys()]
@@ -1024,7 +1227,7 @@ def TriggerBreakpoint(Token: Token, Globals: dict):
 
     dataFunc = [
         ["Name", "Parameters", "Static", "Type"],
-        *[[Globals["FUNCTIONS"][v].name, Globals["FUNCTIONS"][v].parameters, Globals["FUNCTIONS"][v].static, Globals["FUNCTIONS"][v].type] for v in Globals["FUNCTIONS"].keys()]
+        *[[Globals["FUNCTIONS"][v].name, Globals["FUNCTIONS"][v].parameters, Globals["FUNCTIONS"][v].static, Globals["FUNCTIONS"][v].type] for v in Globals["FUNCTIONS"].keys() if hasattr(Globals["FUNCTIONS"][v], 'name')]
     ]
 
     dataClass = [
@@ -1077,7 +1280,14 @@ def ParseSingleIdentifier(tokens, Globals):
         ThrowSyntaxError("Expected identifier before ':' in FOR expression", Token("whitespace", " ", 1, 1), Globals)
 
 def ParseTwoIdentifiers(tokens, Globals):
-    ids = [t for t in tokens if t.type == "identifier"]
+    # Filter tokens: skip data_type and const keywords, keep only identifiers
+    ids = []
+    for t in tokens:
+        if t.type == "identifier":
+            ids.append(t)
+        elif t.type not in ("whitespace", "comma", "data_type", "const"):
+            # Don't add unexpected token types; let the logic continue
+            pass
 
     if len(ids) != 2:
         if tokens:
@@ -1088,6 +1298,8 @@ def ParseTwoIdentifiers(tokens, Globals):
     return ids[0], ids[1]
 
 def ExecuteVariableDeclaration(tokens, Globals, Lines):
+    tokens[:] = ClearWhitespace(tokens)
+    
     i=0
     if not tokens:
         return
@@ -1098,17 +1310,14 @@ def ExecuteVariableDeclaration(tokens, Globals, Lines):
     var_type = tokens[0].aux
 
     i+=1
-    i = ClearWhitespace(tokens, i)
     if i >= len(tokens):
         ThrowSyntaxError("Expected variable name in FOR declaration", tokens[i-1] if len(tokens)>1 else tokens[0], Globals)
-
 
     next_token = tokens[i]
     if next_token.type != "identifier":
         ThrowSyntaxError("Expected variable name in FOR declaration", next_token, Globals)
 
     i+=1
-    i = ClearWhitespace(tokens, i)
     if i >= len(tokens):
         ThrowSyntaxError("Expected assignment operator in FOR declaration", next_token, Globals)
 
@@ -1118,7 +1327,6 @@ def ExecuteVariableDeclaration(tokens, Globals, Lines):
         ThrowSyntaxError("Expected assignment operator in FOR declaration", next_token2, Globals)
 
     i+=1
-    i = ClearWhitespace(tokens, i)
     if i >= len(tokens):
         ThrowSyntaxError("Expected value after assignment operator in FOR declaration", next_token2, Globals)
     
@@ -1174,6 +1382,9 @@ def RunFor3Parts(expr_tokens, body_tokens, Globals, Lines):
             break
         except ContinueException:
             pass
+        except GotoException:
+            # Re-raise GotoException to propagate to outer scope
+            raise
 
         if step:
             eq_idx = next((idx for idx, t in enumerate(step) if t.type == "assignment_operator"), None)
@@ -1194,7 +1405,6 @@ def RunFor3Parts(expr_tokens, body_tokens, Globals, Lines):
                 except:
                     pass
         
-
 def RunForIterable(expr_tokens, body_tokens, Globals, Lines):
     left = []
     right = []
@@ -1216,12 +1426,23 @@ def RunForIterable(expr_tokens, body_tokens, Globals, Lines):
     if any(t.type == "comma" for t in left):
         key_tok, val_tok = ParseTwoIdentifiers(left, Globals)
 
+        # Note: CONST in FOR loops is not enforced across iterations, as variables are reassigned
+        # Only mark as const on first iteration, then allow reatribution by NOT marking const
+        const_k = False  # Don't enforce const across loop iterations
+        const_v = False
+
         if not isinstance(iterable, dict):
             ThrowTypeError("Expected DICT in FOR (k, v : dict)", key_tok, Globals)
 
         for k, v in iterable.items():
-            SetVariable(Globals, key_tok.aux, k, False, "*", key_tok.line, key_tok.char_pos, key_tok)
-            SetVariable(Globals, val_tok.aux, v, False, "*", val_tok.line, val_tok.char_pos, val_tok)
+            # Remove variables if they exist to allow reatribution in next iteration
+            if key_tok.aux in Globals["VARIABLES"]:
+                del Globals["VARIABLES"][key_tok.aux]
+            if val_tok.aux in Globals["VARIABLES"]:
+                del Globals["VARIABLES"][val_tok.aux]
+            
+            SetVariable(Globals, key_tok.aux, k, const_k, "*", key_tok.line, key_tok.char_pos, key_tok)
+            SetVariable(Globals, val_tok.aux, v, const_v, "*", val_tok.line, val_tok.char_pos, val_tok)
 
             from copy import deepcopy
             local_body = deepcopy(body_tokens)
@@ -1239,6 +1460,9 @@ def RunForIterable(expr_tokens, body_tokens, Globals, Lines):
                 break
             except ContinueException:
                 continue
+            except GotoException:
+                # Re-raise GotoException to propagate to outer scope
+                raise
         return
 
     item_tok = ParseSingleIdentifier(left, Globals)
@@ -1265,12 +1489,21 @@ def RunForIterable(expr_tokens, body_tokens, Globals, Lines):
             break
         except ContinueException:
             continue
+        except GotoException:
+            # Re-raise GotoException to propagate to outer scope
+            raise
 
 class BreakException(Exception):
     pass
 
 class ContinueException(Exception):
     pass
+
+class GotoException(Exception):
+    def __init__(self, label_name: str, target_position: int):
+        self.label_name = label_name
+        self.target_position = target_position
+        super().__init__(f"GOTO {label_name}")
 
 def RunWhile(condition_tokens, body_tokens, Globals, Lines):
     from MowTypes import Token
@@ -1283,7 +1516,7 @@ def RunWhile(condition_tokens, body_tokens, Globals, Lines):
         from mowlang import Run
     
     while True:
-        cond = EvalExpr(condition_tokens, Globals, Globals["LINES"])
+        cond = EvalExpr(condition_tokens.copy(), Globals, Globals["LINES"])
         if not cond:
             break
         
@@ -1296,3 +1529,49 @@ def RunWhile(condition_tokens, body_tokens, Globals, Lines):
             break
         except ContinueException:
             continue
+        except GotoException:
+            # Re-raise GotoException to propagate to outer scope
+            raise
+
+def RunIf(condition_tokens, body_tokens, elseif_parts, else_tokens, Globals, Lines):
+    from MowTypes import Token
+    from copy import deepcopy
+    import sys
+    Run = None
+    if "__main__" in sys.modules and hasattr(sys.modules["__main__"], "Run"):
+        Run = getattr(sys.modules["__main__"], "Run")
+    else:
+        from mowlang import Run
+    
+    cond = EvalExpr(condition_tokens, Globals, Lines)
+    
+    if cond:
+        local_body = deepcopy(body_tokens)
+        local_body.append(Token("EOF", None, 1, 1))
+        try:
+            Run(local_body)
+        except GotoException:
+            # Re-raise GotoException to propagate to outer scope
+            raise
+        return
+    
+    for elseif_cond_tokens, elseif_body_tokens in elseif_parts:
+        cond = EvalExpr(elseif_cond_tokens, Globals, Lines)
+        if cond:
+            local_body = deepcopy(elseif_body_tokens)
+            local_body.append(Token("EOF", None, 1, 1))
+            try:
+                Run(local_body)
+            except GotoException:
+                # Re-raise GotoException to propagate to outer scope
+                raise
+            return
+    
+    if else_tokens:
+        local_body = deepcopy(else_tokens)
+        local_body.append(Token("EOF", None, 1, 1))
+        try:
+            Run(local_body)
+        except GotoException:
+            # Re-raise GotoException to propagate to outer scope
+            raise

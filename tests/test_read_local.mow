@@ -1,0 +1,3 @@
+STR a = READ("Insert a number: ");
+PRINTL(a);
+EXIT();

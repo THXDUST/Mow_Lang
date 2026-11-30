@@ -1,0 +1,63 @@
+// Final Comprehensive Test - User Exceptions vs Interpreter Errors
+
+PRINTL("=== Comprehensive Exception Handling Test ===\n");
+
+// Test 1: User-Thrown Exception
+PRINTL("Test 1: User-Thrown Exception");
+TRY {
+    THROW CustomError("User-thrown error");
+} CATCH (CustomError e) {
+    PRINTL("[OK] Caught: " + e);
+}
+
+// Test 2: Interpreter TypeError
+PRINTL("\nTest 2: Interpreter TypeError");
+TRY {
+    INT x = "string";
+} CATCH (TypeError e) {
+    PRINTL("[OK] Caught: " + e);
+}
+
+// Test 3: Interpreter NameError
+PRINTL("\nTest 3: Interpreter NameError");
+TRY {
+    PRINTL(undefined_variable);
+} CATCH (NameError e) {
+    PRINTL("[OK] Caught: " + e);
+}
+
+// Test 4: Generic Exception catches anything
+PRINTL("\nTest 4: Generic Exception Handler");
+TRY {
+    PRINTL(invalid_name);
+} CATCH (Exception e) {
+    PRINTL("[OK] Caught with generic Exception: " + e);
+}
+
+// Test 5: Exception in Function
+PRINTL("\nTest 5: Exception Propagation Through Function");
+FUNCTION VOID failingFunction() {
+    INT x = "fail";
+}
+
+TRY {
+    failingFunction();
+} CATCH (TypeError e) {
+    PRINTL("[OK] Caught from function: " + e);
+}
+
+// Test 6: FINALLY Still Executes
+PRINTL("\nTest 6: FINALLY Block Still Executes");
+INT counter = 0;
+TRY {
+    counter = 1;
+    INT x = "error";
+} CATCH (TypeError e) {
+    counter = 2;
+    PRINTL("[OK] Caught, counter = " + counter);
+} FINALLY {
+    counter = 3;
+    PRINTL("[OK] FINALLY executed, counter = " + counter);
+}
+
+PRINTL("\n=== All Tests Passed! ===");

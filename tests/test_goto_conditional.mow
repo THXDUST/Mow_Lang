@@ -1,0 +1,8 @@
+INT count = 0;
+LABEL("loop");
+count = count + 1;
+PRINTL(count);
+IF (count < 3) {
+    GOTO("loop");
+}
+PRINTL("Done!");

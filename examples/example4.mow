@@ -1,0 +1,43 @@
+LIST stack = [];
+
+// Asks for 2 numbers
+stack = stack.APPEND(FLOAT(READ("Please enter two numbers, it will multiply those two numbers:\n")));
+stack = stack.APPEND(FLOAT(READ("")));
+PRINTL(""); // Empty string to skip 1 line
+
+PRINTL("-");
+
+// Do a * b
+FLOAT b = stack.POP();
+FLOAT a = stack.POP();
+stack = stack.APPEND(a * b);
+
+// Should print the answer
+PRINTL("Result: "+stack[0]+"\n-");
+
+// Asks for another number
+stack = stack.APPEND(FLOAT(READ("Please enter a number, it will divide the result above by the new number:\n")))
+PRINTL(""); // Empty string to skip 1 line
+
+// Do a / b
+b = stack.POP();
+a = stack.POP();
+stack = stack.APPEND(a / b);
+
+// Should print the result
+PRINTL("Result: "+stack[0]);
+EXIT(0);
+
+/* EXPECTED OUTPUT AS IS:
+USING "9.5", "10", and "5" AS OUTPUT:
+Please enter two numbers, it will multiply those two numbers:
+9.5
+10
+
+-
+Result: 95.0
+-
+Please enter a number, it will divide the result above by the new number:
+5
+Result: 19.0
+*/

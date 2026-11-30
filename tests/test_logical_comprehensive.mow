@@ -1,0 +1,109 @@
+// Comprehensive test for logical operators
+PRINTL("=== Comprehensive Logical Operators Test ===");
+
+// Test 1: Basic AND with BOOL variables
+PRINTL("");
+PRINTL("Test 1: Basic AND with BOOL variables");
+BOOL b1 = TRUE;
+BOOL b2 = FALSE;
+BOOL result = b1 && b2;
+IF (result) { PRINTL("TRUE && FALSE = TRUE"); } ELSE { PRINTL("TRUE && FALSE = FALSE"); }
+
+// Test 2: Basic OR with BOOL variables
+PRINTL("");
+PRINTL("Test 2: Basic OR with BOOL variables");
+b1 = TRUE;
+b2 = FALSE;
+result = b1 || b2;
+IF (result) { PRINTL("TRUE || FALSE = TRUE"); } ELSE { PRINTL("TRUE || FALSE = FALSE"); }
+
+// Test 3: NOT operator
+PRINTL("");
+PRINTL("Test 3: NOT operator");
+b1 = TRUE;
+BOOL not_result = !b1;
+IF (not_result) { PRINTL("!TRUE = TRUE"); } ELSE { PRINTL("!TRUE = FALSE"); }
+
+// Test 4: Complex nested expressions
+PRINTL("");
+PRINTL("Test 4: Complex nested expressions");
+INT a = 5;
+INT b = 10;
+INT c = 15;
+BOOL complex_result = (a < b) && (b < c);
+IF (complex_result) { PRINTL("(5 < 10) && (10 < 15) = TRUE"); } ELSE { PRINTL("(5 < 10) && (10 < 15) = FALSE"); }
+
+// Test 5: OR with comparisons
+PRINTL("");
+PRINTL("Test 5: OR with comparisons");
+complex_result = (a > b) || (b < c);
+IF (complex_result) { PRINTL("(5 > 10) || (10 < 15) = TRUE"); } ELSE { PRINTL("(5 > 10) || (10 < 15) = FALSE"); }
+
+// Test 6: Multiple levels of nesting
+PRINTL("");
+PRINTL("Test 6: Multiple levels of nesting");
+complex_result = ((a < b) && (b < c)) || (a == b);
+IF (complex_result) { PRINTL("((5 < 10) && (10 < 15)) || (5 == 10) = TRUE"); } ELSE { PRINTL("((5 < 10) && (10 < 15)) || (5 == 10) = FALSE"); }
+
+// Test 7: NOT with complex expression
+PRINTL("");
+PRINTL("Test 7: NOT with complex expression");
+complex_result = !((a > b) && (b > c));
+IF (complex_result) { PRINTL("!((5 > 10) && (10 > 15)) = TRUE"); } ELSE { PRINTL("!((5 > 10) && (10 > 15)) = FALSE"); }
+
+// Test 8: IF statement with logical operators
+PRINTL("");
+PRINTL("Test 8: IF statement with logical operators");
+IF ((a < b) && (b < c)) {
+    PRINTL("Condition (5 < 10 AND 10 < 15) is TRUE");
+} ELSE {
+    PRINTL("Condition is FALSE");
+}
+
+// Test 9: Multiple AND operators
+PRINTL("");
+PRINTL("Test 9: Multiple AND operators");
+BOOL x = TRUE;
+BOOL y = TRUE;
+BOOL z = TRUE;
+BOOL multi_result = x && y && z;
+IF (multi_result) { PRINTL("TRUE && TRUE && TRUE = TRUE"); } ELSE { PRINTL("TRUE && TRUE && TRUE = FALSE"); }
+
+x = TRUE;
+y = FALSE;
+z = TRUE;
+multi_result = x && y && z;
+IF (multi_result) { PRINTL("TRUE && FALSE && TRUE = TRUE"); } ELSE { PRINTL("TRUE && FALSE && TRUE = FALSE"); }
+
+// Test 10: Loop with logical operators
+PRINTL("");
+PRINTL("Test 10: Loop with logical operators");
+INT counter = 0;
+WHILE (counter < 3) {
+    IF ((counter > 0) && (counter < 3)) {
+        PRINTL("counter = " + counter + " (between 0 and 3)");
+    }
+    counter = counter + 1;
+}
+
+// Test 11: Logical operators with equality
+PRINTL("");
+PRINTL("Test 11: Logical operators with equality");
+INT x_val = 5;
+INT y_val = 5;
+IF ((x_val == y_val) && (x_val > 0)) {
+    PRINTL("(5 == 5) AND (5 > 0) is TRUE");
+}
+
+// Test 12: Chained OR operators
+PRINTL("");
+PRINTL("Test 12: Chained OR operators");
+BOOL test1 = FALSE;
+BOOL test2 = FALSE;
+BOOL test3 = TRUE;
+IF (test1 || test2 || test3) {
+    PRINTL("FALSE || FALSE || TRUE = TRUE");
+}
+
+PRINTL("");
+PRINTL("=== All Comprehensive Tests Complete ===");

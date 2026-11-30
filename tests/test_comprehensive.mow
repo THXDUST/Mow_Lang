@@ -1,0 +1,260 @@
+// ========================================
+// COMPREHENSIVE MOWLANG TEST SUITE
+// ========================================
+
+// Test 1: Basic Data Types
+PRINTL("=== Test 1: Basic Data Types ===");
+INT myInt = 42;
+FLOAT myFloat = 3.14;
+STR myStr = "Hello, MowLang!";
+BOOL myBool = TRUE;
+CHAR myChar = 'A';
+LIST myList = [1, 2, 3, 4, 5];
+DICT myDict = {"name": "Alice", "age": 25};
+
+PRINTL("Integer: " + myInt); // 42
+PRINTL("Float: " + myFloat); // 3.12
+PRINTL("String: " + myStr); // Hello, MowLang!
+PRINTL("Boolean: " + myBool); // TRUE
+PRINTL("Char: " + myChar); // A
+PRINTL("List: " + myList); // [1, 2, 3, 4, 5]
+PRINTL("Dict: " + myDict); // {"name": "Alice", "age": 25}
+
+// Test 2: Arithmetic Operations
+PRINTL("\n=== Test 2: Arithmetic Operations ===");
+INT a = 10;
+INT b = 3;
+PRINTL("10 + 3 = " + (a + b)); // 13
+PRINTL("10 - 3 = " + (a - b)); // 7
+PRINTL("10 * 3 = " + (a * b)); // 30
+PRINTL("10 / 3 = " + (a / b)); // 3.33333...
+PRINTL("10 % 3 = " + (a % b)); // 1
+
+// Test 3: Negative Literals
+PRINTL("\n=== Test 3: Negative Literals ===");
+INT negInt = -100;
+FLOAT negFloat = -2.5;
+PRINTL("Negative int: " + negInt); // -100
+PRINTL("Negative float: " + negFloat); // -2.5
+
+// Test 4: Relational and Logical Operators
+PRINTL("\n=== Test 4: Relational & Logical Operators ===");
+IF (5 > 3) {
+    PRINTL("5 > 3: TRUE"); // Should print
+}
+IF (5 < 3) {
+    PRINTL("5 < 3: TRUE"); // Should NOT print
+} ELSE {
+    PRINTL("5 < 3: FALSE"); // Should print
+}
+IF (5 == 5) {
+    PRINTL("5 == 5: TRUE"); // Should print
+}
+IF (5 != 3) {
+    PRINTL("5 != 3: TRUE"); // Should print
+}
+
+// Test 5: IF/ELSE/ELSEIF
+PRINTL("\n=== Test 5: IF/ELSE/ELSEIF ===");
+INT score = 85;
+IF (score >= 90) {
+    PRINTL("Grade: A"); // Should NOT print
+} ELSEIF (score >= 80) {
+    PRINTL("Grade: B"); // Should print
+} ELSEIF (score >= 70) {
+    PRINTL("Grade: C"); // Should NOT print
+} ELSE {
+    PRINTL("Grade: F"); // Should NOT print
+}
+
+// Test 6: FOR Loop (3 parts)
+PRINTL("\n=== Test 6: FOR Loop (3 parts) ===");
+PRINTL("Counting 0 to 4:");
+FOR (INT i = 0; i < 5; i = i + 1) {
+    PRINTL(i); // 0 | 1 | 2 | 3 | 4
+}
+
+// Test 7: FOR Loop with List Iteration
+PRINTL("\n=== Test 7: FOR Loop (List Iteration) ===");
+LIST colors = ["red", "green", "blue"];
+PRINTL("Colors:");
+FOR (CONST color : colors) {
+    PRINTL("- " + color); // - red | - green | - blue
+}
+
+// Test 8: FOR Loop with Dict Iteration
+PRINTL("\n=== Test 8: FOR Loop (Dict Iteration) ===");
+DICT person = {"name": "Bob", "age": 30, "city": "NYC"};
+PRINTL("Person details:");
+FOR (CONST key, CONST val : person) {
+    PRINTL(key + ": " + val); // name: Bob | age: 30 | city: NYC
+}
+
+// Test 9: WHILE Loop
+PRINTL("\n=== Test 9: WHILE Loop ===");
+INT counter = 0;
+PRINTL("WHILE loop countdown:");
+WHILE (counter < 3) {
+    PRINTL("Counter: " + counter); // Counter: 0 | Counter: 1 | Counter: 2
+    counter = counter + 1;
+}
+
+// Test 10: Functions
+PRINTL("\n=== Test 10: Functions ===");
+FUNCTION INT add(x: INT, y: INT) {
+    RETURN(x + y);
+}
+
+FUNCTION STR greet(name: STR) {
+    RETURN("Hello, " + name + "!");
+}
+
+INT sum = add(5, 7);
+STR greeting = greet("World");
+PRINTL("5 + 7 = " + sum); // 5 + 7 = 12
+PRINTL(greeting); // Hello, World!
+
+// Test 11: Function with Default Parameters
+PRINTL("\n=== Test 11: Function with Defaults ===");
+FUNCTION INT multiply(a: INT, b: INT = 2) {
+    RETURN(a * b);
+}
+
+INT result5 = multiply(3, 4);
+INT result6 = multiply(5);
+PRINTL("multiply(3, 4) = " + result5); // multiply(3, 4) = 12
+PRINTL("multiply(5) = " + result6); // multiply(5) = 10
+
+// Test 12: List Methods
+PRINTL("\n=== Test 12: List Methods ===");
+LIST nums = [10, 20, 30];
+PRINTL("Original list: " + nums); // [10, 20, 30]
+PRINTL("Length: " + nums.LENGTH()); // 3
+PRINTL("First element (START): " + nums.START()); // 10
+PRINTL("Last element (END): " + nums.END()); // 30
+nums.APPEND(40);
+PRINTL("After APPEND(40): " + nums); // [10, 20, 30, 40]
+
+// Test 13: String Methods
+PRINTL("\n=== Test 13: String Methods ===");
+STR text = "MowLang";
+PRINTL("Original: " + text); // MowLang
+PRINTL("UPPER: " + text.UPPER()); // MOWLANG
+PRINTL("LOWER: " + text.LOWER()); // mowlang
+PRINTL("LENGTH: " + text.LENGTH()); // 7
+PRINTL("REVERSE: " + text.REVERSE()); // gnaLwoM
+
+// Test 14: List/Dict Indexing
+PRINTL("\n=== Test 14: List/Dict Indexing ===");
+LIST items = [100, 200, 300];
+DICT data = {"x": 10, "y": 20};
+PRINTL("items[0] = " + items[0]); // items[0] = 100
+PRINTL("items[2] = " + items[2]); // items[2] = 300
+PRINTL("data['x'] = " + data["x"]); // data['x'] = 10
+PRINTL("data['y'] = " + data["y"]); // data['y'] = 20
+
+// Test 15: List/Dict Assignment via Index
+PRINTL("\n=== Test 15: Index Assignment ===");
+LIST arr = [1, 2, 3];
+arr[1] = 99;
+PRINTL("After arr[1] = 99: " + arr); // After arr[1] = 99: [1, 99, 3]
+
+DICT config = {"debug": FALSE};
+config["debug"] = TRUE;
+PRINTL("config['debug'] value: " + config["debug"]); // config['debug'] value: True
+PRINTL("Full dict: " + config); // {"debug": True}
+
+// Test 16: IMPORT MATH Module
+PRINTL("\n=== Test 16: IMPORT MATH ===");
+IMPORT("MATH");
+PRINTL("SQRT(16) = " + MATH.SQRT(16)); // SQRT(16) = 4
+PRINTL("MAX(5, 10, 3) = " + MATH.MAX(5, 10, 3)); // MAX(5, 10, 3) = 10
+PRINTL("MIN([8, 2, 9]) = " + MATH.MIN([8, 2, 9])); // MIN([8, 2, 9]) = 2
+PRINTL("ABS(-42) = " + MATH.ABS(-42)); // ABS(-42) = 42
+PRINTL("POW(2, 3) = " + MATH.POW(2, 3)); // POW(2, 3) = 8
+PRINTL("CEIL(3.2) = " + MATH.CEIL(3.2)); // CEIL(3.2) = 4
+PRINTL("FLOOR(3.8) = " + MATH.FLOOR(3.8)); // FLOOR(3.8) = 3
+
+// Test 17: EVAL Function
+PRINTL("\n=== Test 17: EVAL ===");
+INT evalResult = EVAL("2 ** 8");
+PRINTL("EVAL('2 ** 8') = " + evalResult); // EVAL('2 ** 8') = 256
+FLOAT evalFloat = EVAL("3.14159 * 2");
+PRINTL("EVAL('3.14159 * 2') = " + evalFloat); // EVAL('3.14159 * 2') = 6.28318
+
+// Test 18: Classes and Instances
+PRINTL("\n=== Test 18: Classes ===");
+CLASS Person {
+    STR name;
+    INT age;
+
+    FUNCTION VOID introduce() {
+        PRINTL("Hi, my name is " + this.name);
+    }
+}
+
+Person alice;
+alice.name = "Alice";
+alice.age = 28;
+PRINTL("Person name: " + alice.name); // Person name: Alice
+PRINTL("Person age: " + alice.age); // Person age: 28
+alice.introduce(); // Hi, my name is Alice
+
+// Test 19: BREAK in Loop
+PRINTL("\n=== Test 19: BREAK ===");
+PRINTL("Loop with BREAK at 3:");
+FOR (INT j = 0; j < 10; j = j + 1) {
+    IF (j == 3) {
+        BREAK;
+    }
+    PRINTL(j); // 0 | 1 | 2
+}
+
+// Test 20: CONTINUE in Loop
+PRINTL("\n=== Test 20: CONTINUE ===");
+PRINTL("Loop with CONTINUE (skip even):");
+FOR (INT k = 0; k < 6; k = k + 1) {
+    IF (k % 2 == 0) {
+        CONTINUE;
+    }
+    PRINTL(k); // 1 | 3 | 5
+}
+
+// Test 21: Nested Loops
+PRINTL("\n=== Test 21: Nested Loops ===");
+PRINTL("Nested FOR loops (multiplication table 2x2):");
+FOR (INT row = 1; row <= 2; row = row + 1) {
+    FOR (INT col = 1; col <= 2; col = col + 1) {
+        PRINTL(row + " x " + col + " = " + (row * col)); // 1 x 1 = 1 | 1 x 2 = 2 | 2 x 1 = 2 | 2 x 2 = 4
+    }
+}
+
+// Test 22: String Escapes
+PRINTL("\n=== Test 22: String Escapes ===");
+STR escaped = "Line 1\nLine 2\tTabbed";
+PRINTL(escaped); /*Line 1
+Line2   Tabbed*/
+
+// Test 23: Empty Collections
+PRINTL("\n=== Test 23: Empty Collections ===");
+LIST emptyList = [];
+DICT emptyDict = {};
+PRINTL("Empty list: " + emptyList); // Empty list: []
+PRINTL("Empty dict: " + emptyDict); // Empty dict: {}
+
+// Test 24: Type Conversions
+PRINTL("\n=== Test 24: Type Conversions ===");
+FLOAT floatVal = 7.0;  // INT-like FLOAT (no decimal part)
+INT intFromFloat = floatVal;
+PRINTL("Float 7.0 to INT: " + intFromFloat); // Float 7.0 to INT: 7
+
+INT intVal = 42;
+STR strFromInt = intVal;
+PRINTL("INT 42 to STR: " + strFromInt); // INT 42 to STR: 42
+
+// Final Summary
+PRINTL("\n========================================");
+PRINTL("ALL TESTS COMPLETED SUCCESSFULLY!");
+PRINTL("========================================");
+
+EXIT();

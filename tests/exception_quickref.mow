@@ -1,0 +1,121 @@
+// ============================================
+// MowLang Exception Handling Quick Reference
+// ============================================
+
+// BASIC PATTERN: TRY-CATCH
+TRY {
+    // Code that might throw
+    THROW ErrorType("message");
+} CATCH (ErrorType e) {
+    // Handle the error
+    PRINTL("Caught: " + e);
+}
+
+// PATTERN: TRY-FINALLY (Always cleanup)
+TRY {
+    // Use resource
+    open_file();
+} FINALLY {
+    // Always cleanup
+    close_file();
+}
+
+// PATTERN: TRY-CATCH-FINALLY
+TRY {
+    // Try to do something
+    risky_operation();
+} CATCH (ErrorType e) {
+    // Handle error
+    PRINTL("Error: " + e);
+} FINALLY {
+    // Always cleanup
+    cleanup();
+}
+
+// PATTERN: Multiple Exception Types
+TRY {
+    process_data();
+} CATCH (ValidationError e) {
+    PRINTL("Invalid data: " + e);
+} CATCH (IOError e) {
+    PRINTL("I/O problem: " + e);
+} CATCH (Exception e) {
+    PRINTL("Unknown error: " + e);
+}
+
+// PATTERN: Catch Without Variable
+TRY {
+    do_something();
+} CATCH (SpecificError) {
+    PRINTL("Error occurred but we don't need the message");
+}
+
+// PATTERN: Generic Catch-All
+TRY {
+    anything();
+} CATCH (Exception e) {
+    // Catches ANY exception type
+    PRINTL("Caught any error: " + e);
+}
+
+// PATTERN: Exception in Function
+FUNCTION INT divide(a: INT, b: INT) {
+    IF (b == 0) {
+        THROW DivisionError("Cannot divide by zero");
+    }
+    RETURN(a / b);
+}
+
+TRY {
+    PRINTL(divide(10, 0));  // Will throw
+} CATCH (DivisionError e) {
+    PRINTL("Error: " + e);
+}
+
+// PATTERN: Nested Exception Handling
+TRY {
+    TRY {
+        inner_code();
+    } CATCH (InnerError e) {
+        THROW OuterError("Wrapped: " + e);
+    }
+} CATCH (OuterError e) {
+    PRINTL("Final handler: " + e);
+}
+
+// PATTERN: Class with Exception Handling
+CLASS Resource {
+    FUNCTION VOID open() {
+        PRINTL("Opening resource");
+    }
+    
+    FUNCTION VOID use() {
+        IF (TRUE) {  // Simulating error condition
+            THROW ResourceError("Failed to use resource");
+        }
+    }
+    
+    FUNCTION VOID close() {
+        PRINTL("Closing resource");
+    }
+}
+
+Resource res;
+TRY {
+    res.open();
+    res.use();
+} CATCH (ResourceError e) {
+    PRINTL("Error: " + e);
+} FINALLY {
+    res.close();
+}
+
+// TIPS:
+// 1. Always use FINALLY for cleanup (closing files, releasing memory, etc.)
+// 2. Order CATCH blocks from specific to generic (specific errors first)
+// 3. Use generic Exception catch-all as last handler
+// 4. Exception types are just identifiers - use descriptive names
+// 5. Messages in THROW should be descriptive strings
+// 6. FINALLY always runs, even if there's a RETURN in TRY or CATCH
+// 7. Multiple exception types can be caught with multiple CATCH blocks
+// 8. Exceptions propagate through function calls automatically

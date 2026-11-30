@@ -1,0 +1,40 @@
+/* Test list and dict indexing */
+
+/* List indexing - read */
+LIST myList = [10, 20, 30, 40, 50];
+PRINTL("myList[0] = ");
+PRINTL(myList[0]);
+
+PRINTL("myList[2] = ");
+PRINTL(myList[2]);
+
+PRINTL("myList[-1] = ");
+PRINTL(myList[-1]);
+
+/* List indexing - write */
+myList[0] = 100;
+PRINTL("After myList[0] = 100:");
+PRINTL(myList);
+
+myList[2] = 999;
+PRINTL("After myList[2] = 999:");
+PRINTL(myList);
+
+/* Dict indexing - read */
+DICT myDict = {"name": "Alice", "age": "30", "city": "NYC"};
+PRINTL("myDict[\"name\"] = ");
+PRINTL(myDict["name"]);
+
+PRINTL("myDict[\"age\"] = ");
+PRINTL(myDict["age"]);
+
+/* Dict indexing - write */
+myDict["name"] = "Bob";
+PRINTL("After myDict[\"name\"] = \"Bob\":");
+PRINTL(myDict);
+
+myDict["country"] = "USA";
+PRINTL("After myDict[\"country\"] = \"USA\":");
+PRINTL(myDict);
+
+PRINTL("Done!");

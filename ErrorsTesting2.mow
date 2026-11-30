@@ -1,0 +1,27 @@
+LABEL("outer_loop");
+FOR (INT i = 0; i < 3; i = i + 1) {
+  FOR (INT j = 0; j < 3; j = j + 1) {
+    IF (i == 1 && j == 1) {
+      // if given label 'done' it should output error
+      // if given label 'outer_loop' it should get stuck in an infinite loop
+      GOTO("done");
+    }
+    PRINTL(i + ", " + j);
+  }
+}
+LABEL("done");
+PRINTL("Finished");
+
+
+/* EXPECTED OUTPUT AS IS:
+0, 0
+0, 1
+0, 2
+1, 0
+
+
+        <---------- ERROR REPORT ---------->
+         Error during execution:
+            RuntimeError: Label named 'done' is not defined inside current scope
+        <---------------------------------->
+*/

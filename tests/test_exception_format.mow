@@ -1,0 +1,13 @@
+TRY {
+    THROW TestError("Formatted exception test");
+} CATCH (Exception e) {
+    PRINTL("Caught: " + e);
+}
+
+PRINTL("After first try");
+
+TRY {
+    PRINTL(undefined_var);
+} CATCH (Exception e) {
+    PRINTL("Caught undefined: " + e);
+}

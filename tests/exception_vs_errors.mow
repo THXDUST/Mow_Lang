@@ -1,0 +1,71 @@
+// Exception Handling - Understanding the Difference
+
+// ============================================
+// Part 1: User-Thrown Exceptions (Catchable)
+// ============================================
+
+// Exceptions thrown with THROW can be caught with TRY-CATCH
+PRINTL("Catchable Exceptions ===");
+TRY {
+    THROW MyException("This is thrown by the user");
+} CATCH (Exception e) {
+    PRINTL("[OK] Caught: " + e);
+}
+
+// ============================================
+// Part 2: Interpreter Errors (NOT Catchable)
+// ============================================
+
+// Errors from the interpreter (syntax, name errors, type errors)
+// are NOT catchable by TRY-CATCH - they halt execution immediately
+
+// Example 1: Undefined variable
+PRINTL("\nInterpreter Errors (Cannot be caught) ===");
+TRY {
+    PRINTL(nonexistent_variable);
+} CATCH (Exception e) {
+    PRINTL("[FAIL] This will never execute - error halts before CATCH");
+}
+
+TRY {
+    INT x = "string";
+} CATCH (Exception e) {
+    PRINTL("[FAIL] This will never execute");
+}
+
+PRINTL("\n=== When to Use Exceptions ===");
+FUNCTION INT divide(a: INT, b: INT) {
+    IF (b == 0) {
+        THROW DivisionByZeroError("Cannot divide by zero");  // User-thrown
+    }
+    RETURN(a / b);
+}
+
+TRY {
+    PRINTL(divide(10, 2));
+    PRINTL(divide(10, 0));
+} CATCH (DivisionByZeroError e) {
+    PRINTL("[OK] Handled: " + e);
+}
+
+PRINTL("\nException Propagation ===");
+
+FUNCTION VOID innerFunction() {
+    THROW InnerError("From inner");
+}
+
+FUNCTION VOID outerFunction() {
+    innerFunction();  // Exception propagates up
+}
+
+TRY {
+    outerFunction();
+} CATCH (InnerError e) {
+    PRINTL("[OK] Caught from nested call: " + e);
+}
+
+PRINTL("\nSummary ===");
+PRINTL("[YES] User exceptions (THROW) = Catchable with TRY-CATCH");
+PRINTL("[NO] Interpreter errors (undefined vars, type mismatches) = NOT catchable");
+PRINTL("[YES] Use exceptions for expected error conditions in logic");
+PRINTL("[NO] Fix interpreter errors (they indicate bugs in your code)");

@@ -1,9 +1,11 @@
 import sys
-sys.path.insert(0, 'src')
-from mowlang import Tokenize
+sys.path.insert(0, '/Users/fenix/projects/PYTHON/MowLang/src')
+import mowlang as ml
 
-code = """[10, 20, 30].append(40);"""
+code = 'LIST x = [1, 2, 3]; x[0] = 99;'
+tokens = ml.Tokenize(code)
+ml.Tokens = tokens
+ml.GLOBALS["LINES"] = code.split('\n')
 
-tokens = Tokenize(code)
 for i, t in enumerate(tokens):
-    print(f"{i}: {t.type:20} aux={getattr(t, 'aux', None)!s:10} value={getattr(t, 'value', None)}")
+    print(f'{i}: {t.type:20s} {str(t.aux)[:20] or str(t.value)[:20]}')

@@ -1,0 +1,6 @@
+PRINTL("Start");
+LIST x = [1];
+PRINTL("After list create");
+x[0] = 99;
+PRINTL("After assignment");
+PRINTL(x);

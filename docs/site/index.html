@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MowLang — Docs</title>
+  <meta name="description" content="MowLang: a simple programming language. Documentation, examples and guides.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">MowLang</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="pages/getting-started.html">Get Started</a>
+        <a href="pages/language.html">Language</a>
+        <a href="pages/examples.html">Examples</a>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌗</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>MowLang</h1>
+      <p>A simple programming language with a Python interpreter. Check out the docs, examples, and guides.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="pages/getting-started.html">Get Started</a>
+        <a class="btn" href="pages/language.html">Reference</a>
+        <a class="btn" href="pages/examples.html">Examples</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Installation</h3>
+        <p>Learn how to install dependencies and run the interpreter.</p>
+        <a href="pages/getting-started.html" class="link">Getting started »</a>
+      </article>
+      <article class="card">
+        <h3>Language Reference</h3>
+        <p>Syntax, types, functions, control flow and more.</p>
+        <a href="pages/language.html" class="link">Open reference »</a>
+      </article>
+      <article class="card">
+        <h3>Examples</h3>
+        <p>Practical examples to learn quickly.</p>
+        <a href="pages/examples.html" class="link">See examples »</a>
+      </article>
+    </section>
+
+    <section class="cta">
+      <h2>Try it locally</h2>
+      <p>Clone the repo and run some examples.</p>
+      <pre class="code-block"><code>git clone &lt;repo-url&gt;
+cd MowLang
+python src/mowlang.py examples/example1.mow</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> MowLang.</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>

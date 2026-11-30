@@ -1,6 +1,6 @@
 // Test simpler FOR loop
 PRINTL("Test 1:");
-FOR (INT i=0; i < 3; i++) {
+FOR (INT i=0; i < 3; i = i + 1) {
     PRINTL(i);
 }
 
