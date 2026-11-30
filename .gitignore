@@ -5,5 +5,5 @@ VERSION2.txt
 watch.py
 output
 ErrorsTesting2.mow
-OldVersions/*
-venv/*
+OldVersions
+venv
