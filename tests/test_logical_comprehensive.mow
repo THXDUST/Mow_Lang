@@ -55,9 +55,9 @@ IF (complex_result) { PRINTL("!((5 > 10) && (10 > 15)) = TRUE"); } ELSE { PRINTL
 PRINTL("");
 PRINTL("Test 8: IF statement with logical operators");
 IF ((a < b) && (b < c)) {
-    PRINTL("Condition (5 < 10 AND 10 < 15) is TRUE");
+  PRINTL("Condition (5 < 10 AND 10 < 15) is TRUE");
 } ELSE {
-    PRINTL("Condition is FALSE");
+  PRINTL("Condition is FALSE");
 }
 
 // Test 9: Multiple AND operators
@@ -80,10 +80,10 @@ PRINTL("");
 PRINTL("Test 10: Loop with logical operators");
 INT counter = 0;
 WHILE (counter < 3) {
-    IF ((counter > 0) && (counter < 3)) {
-        PRINTL("counter = " + counter + " (between 0 and 3)");
-    }
-    counter = counter + 1;
+  IF ((counter > 0) && (counter < 3)) {
+    PRINTL("counter = " + counter + " (between 0 and 3)");
+  }
+  counter = counter + 1;
 }
 
 // Test 11: Logical operators with equality
@@ -92,7 +92,7 @@ PRINTL("Test 11: Logical operators with equality");
 INT x_val = 5;
 INT y_val = 5;
 IF ((x_val == y_val) && (x_val > 0)) {
-    PRINTL("(5 == 5) AND (5 > 0) is TRUE");
+  PRINTL("(5 == 5) AND (5 > 0) is TRUE");
 }
 
 // Test 12: Chained OR operators
@@ -102,7 +102,7 @@ BOOL test1 = FALSE;
 BOOL test2 = FALSE;
 BOOL test3 = TRUE;
 IF (test1 || test2 || test3) {
-    PRINTL("FALSE || FALSE || TRUE = TRUE");
+  PRINTL("FALSE || FALSE || TRUE = TRUE");
 }
 
 PRINTL("");

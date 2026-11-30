@@ -2,7 +2,7 @@ DICT config = {"debug": FALSE};
 PRINTL("Initial: " + config);
 PRINTL("Initial value type check:");
 IF (config["debug"] == FALSE) {
-    PRINTL("  Value is FALSE (boolean)");
+  PRINTL("  Value is FALSE (boolean)");
 }
 
 config["debug"] = TRUE;
@@ -11,8 +11,8 @@ PRINTL("Value: " + config["debug"]);
 PRINTL("Dict: " + config);
 PRINTL("Type check:");
 IF (config["debug"] == TRUE) {
-    PRINTL("  Value is TRUE (boolean)");
+  PRINTL("  Value is TRUE (boolean)");
 }
 IF (config["debug"] == "TRUE") {
-    PRINTL("  Value is 'TRUE' (string)");
+  PRINTL("  Value is 'TRUE' (string)");
 }

@@ -2,44 +2,44 @@
 
 PRINTL("=== Test 1: Catching Type Errors ===");
 TRY {
-    INT x = "not a number";
+  INT x = "not a number";
 } CATCH (TypeError e) {
-    PRINTL("[OK] Caught TypeError: " + e);
+  PRINTL("[OK] Caught TypeError: " + e);
 }
 
 PRINTL("\n=== Test 2: Catching Name Errors ===");
 TRY {
-    PRINTL(undefined_variable);
+  PRINTL(undefined_variable);
 } CATCH (NameError e) {
-    PRINTL("[OK] Caught NameError: " + e);
+  PRINTL("[OK] Caught NameError: " + e);
 }
 
 PRINTL("\n=== Test 3: Catching Generic Exception ===");
 TRY {
-    INT x = "cannot add";
+  INT x = "cannot add";
 } CATCH (Exception e) {
-    PRINTL("[OK] Caught with generic Exception: " + e);
+  PRINTL("[OK] Caught with generic Exception: " + e);
 }
 
 PRINTL("\n=== Test 4: Catching in a Function ===");
 FUNCTION INT convert(val: STR) {
-    INT x = val;
-    RETURN(x);
+  INT x = val;
+  RETURN(x);
 }
 
 TRY {
-    PRINTL(convert("not a number"));
+  PRINTL(convert("not a number"));
 } CATCH (TypeError e) {
-    PRINTL("[OK] Function error: " + e);
+  PRINTL("[OK] Function error: " + e);
 }
 
 PRINTL("\n=== Test 5: READ with Type Conversion ===");
 PRINTL("(Simulating failed type conversion)");
 TRY {
-    // Simulate what happens when user input can't be converted
-    INT value = "user typed text instead of number";
+  // Simulate what happens when user input can't be converted
+  INT value = "user typed text instead of number";
 } CATCH (TypeError e) {
-    PRINTL("[OK] Conversion error: " + e);
+  PRINTL("[OK] Conversion error: " + e);
 }
 
 PRINTL("\n=== All error catching tests completed! ===");

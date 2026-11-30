@@ -1,0 +1,21 @@
+IMPORT("TIME");
+LIST date = TIME.TIME("Y", "D", "UTZ");
+IF (LEN(date) != 2) { THROW("Invalid TIME result"); }
+LIST clock = TIME.TIME(TIME.H, TIME.M, TIME.S, TIME.m, TIME.LTZ);
+IF (LEN(clock) != 4) { THROW("Invalid clock result"); }
+LIST utc = TIME.TIME("H", "M", "S", 0);
+IF (LEN(utc) != 3) { THROW("Invalid timezone result"); }
+STR formatted = TIME.TIME("D/T/Y H:M:S.m", "UTZ");
+IF (LEN(formatted) < 15) { THROW("Invalid formatted TIME result"); }
+PRINTL("Formatted time: " + formatted);
+TIME.STOPWATCH(TRUE);
+TIME.WAIT(0.01);
+LIST partial = TIME.STOPWATCH("READ");
+IF (LEN(partial) < 1) { THROW("Invalid STOPWATCH READ result"); }
+LIST elapsed = TIME.STOPWATCH(FALSE);
+IF (LEN(elapsed) < 1) { THROW("Invalid STOPWATCH result"); }
+TIME.STOPWATCH("START");
+TIME.WAIT(0);
+LIST restarted = TIME.STOPWATCH("STOP");
+PRINTL("TIME integration passed");
+EXIT();

@@ -1,26 +1,46 @@
-ALLOC 7
+IMPORT("TIME");
 
-PRINT "Get the full time, but be careful and make sure you have allocated at least 7 bytes before."
-TIME FULL UTC
+// Starts the stopwatch
+// accepts boolean (TRUE/FALSE)
+// Also accepts integers (1/0)
+// Also accepts action strings ("START"/"STOP"/"READ")
+TIME.STOPWATCH(TRUE);
 
-PRINT.STACK
-CLEAR
+PRINTL("Getting the full time into a list...");
+PRINTL(TIME.TIME("UTZ", "Y", "T", "D", "H", "M", "S", "m"));
 
---> Insert hour, minute and second to the stack
-TIME HOUR MINUTE SECOND UTC
-PRINT.STACK
+PRINTL("Getting the full time into a string...");
+PRINTL(TIME.TIME("UTZ", "Y/T/D H:M:S.m"));
 
---> Prints the time since the program started and pushes the result to the stack
-TIME.SINCE
+// Waits 1 second
+TIME.WAIT(1);
 
---> Waits 1 second
-WAIT 1
+// Reads the current stopwatch time without stopping it
+PRINTL(TIME.STOPWATCH("READ"));
 
-TIME.SINCE
+// Also accepts floats as time
+TIME.WAIT(1.5);
 
-PRINT.STACK
+// Stops stopwatch and stores inside a variable, otherwise the time would be lost since it returns the time
+a = TIME.STOPWATCH(0);
 
---> Just cleaning before leaving...
-ALLOC.DESTROY
+PRINTL(a);
 
-EXIT
+TIME.WAIT(0.5);
+
+PRINTL(a);
+
+EXIT(0);
+
+/* EXPECTED OUTPUT AS IS:
+SINCE IT USES DATES, EXPECT THE CURRENT DATE AND HOUR ACCORDING TO GMT 0, AND
+EXPECT STOPWATCH TIME TO BE DIFFERENT AS IT DEPENDS ON YOUR MACHINE SPEED
+
+Getting the full time into a list...
+[2026, 11, 30, 19, 40, 56, 116]
+Getting the full time into a string...
+2026/11/30 19:40:56.117
+[1, 17]
+[2, 526]
+[2, 526]
+*/

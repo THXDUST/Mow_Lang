@@ -5,7 +5,7 @@ PRINT(a);
 PRINTL("");
 
 IF (a > 0) {
-    PRINTL("a is positive");
+  PRINTL("a is positive");
 } ELSE {
-    PRINTL("a is NOT positive");
+  PRINTL("a is NOT positive");
 };

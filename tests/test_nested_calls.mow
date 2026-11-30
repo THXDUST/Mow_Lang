@@ -1,13 +1,13 @@
 FUNCTION INT square(x: INT) {
-    RETURN(x * x);
+  RETURN(x * x);
 }
 
 FUNCTION INT add(a: INT, b: INT) {
-    RETURN(a + b);
+  RETURN(a + b);
 }
 
 FUNCTION INT complex_calc(x: INT, y: INT) {
-    RETURN(add(square(x), square(y)));
+  RETURN(add(square(x), square(y)));
 }
 
 // Test nested function calls in expressions

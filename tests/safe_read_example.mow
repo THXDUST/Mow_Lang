@@ -4,70 +4,69 @@ PRINTL("=== Safe Input Reading Example ===\n");
 // Example 1: Safe Integer Reading
 PRINTL("Example 1: Reading an integer safely");
 FUNCTION INT safeReadInt(prompt: STR) {
-    TRY {
-        INT value = READ(prompt);
-        RETURN(value);
-    } CATCH (TypeError e) {
-        PRINTL("  ERROR: Invalid input. Please enter a number.");
-        RETURN(-1);
-    }
+  TRY {
+    INT value = READ(prompt);
+    RETURN(value);
+  } CATCH (TypeError e) {
+    PRINTL("  ERROR: Invalid input. Please enter a number.");
+    RETURN(-1);
+  }
 }
 
 // Example 2: Safe Float Reading  
 PRINTL("\nExample 2: Reading a float safely");
 FUNCTION FLOAT safeReadFloat(prompt: STR) {
-    TRY {
-        FLOAT value = READ(prompt);
-        RETURN(value);
-    } CATCH (TypeError e) {
-        PRINTL("  ERROR: Invalid input. Please enter a decimal number.");
-        RETURN(0.0);
-    }
+  TRY {
+    FLOAT value = READ(prompt);
+    RETURN(value);
+  } CATCH (TypeError e) {
+    PRINTL("  ERROR: Invalid input. Please enter a decimal number.");
+    RETURN(0.0);
+  }
 }
 
 // Example 3: Read with retry logic
 PRINTL("\nExample 3: Reading with automatic retry");
 FUNCTION INT readWithRetry(prompt: STR, maxRetries: INT) {
-    INT attempts = 0;
-    WHILE (attempts < maxRetries) {
-        TRY {
-            INT value = READ(prompt);
-            PRINTL("  Success! Read: " + value);
-            RETURN(value);
-        } CATCH (TypeError e) {
-            attempts = attempts + 1;
-            PRINTL("  Attempt " + attempts + " failed. Please try again.");
-        }
+  INT attempts = 0;
+  WHILE (attempts < maxRetries) {
+    TRY {
+      INT value = READ(prompt);
+      PRINTL("  Success! Read: " + value);
+      RETURN(value);
+    } CATCH (TypeError e) {
+      attempts = attempts + 1;
+      PRINTL("  Attempt " + attempts + " failed. Please try again.");
     }
-    PRINTL("  Maximum retries exceeded. Returning default value 0.");
-    RETURN(0);
+  }
+  PRINTL("  Maximum retries exceeded. Returning default value 0.");
+  RETURN(0);
 }
 
 // Example 4: Multiple type validation
 PRINTL("\nExample 4: Different type conversions with error handling");
 TRY {
-    INT age = READ("Enter age: ");
-    FLOAT height = READ("Enter height: ");
-    STR name = READ("Enter name: ");
-    
-    PRINTL("  Age: " + age + " | Height: " + height + " | Name: " + name);
+  INT age = READ("Enter age: ");
+  FLOAT height = READ("Enter height: ");
+  STR name = READ("Enter name: ");
+  PRINTL("  Age: " + age + " | Height: " + height + " | Name: " + name);
 } CATCH (TypeError e) {
-    PRINTL("  ERROR: Type conversion failed - " + e);
+  PRINTL("  ERROR: Type conversion failed - " + e);
 } FINALLY {
-    PRINTL("  Input processing complete");
+  PRINTL("  Input processing complete");
 }
 
 // Example 5: Safe variable access with error handling
 PRINTL("\nExample 5: Safe variable access");
 FUNCTION STR safeGetVariable(varName: STR) {
-    TRY {
-        // This will fail if variable doesn't exist
-        STR value = varName;
-        RETURN(value);
-    } CATCH (NameError e) {
-        PRINTL("  Variable not found: " + varName);
-        RETURN("undefined");
-    }
+  TRY {
+    // This will fail if variable doesn't exist
+    STR value = varName;
+    RETURN(value);
+  } CATCH (NameError e) {
+    PRINTL("  Variable not found: " + varName);
+    RETURN("undefined");
+  }
 }
 
 // Test the functions
@@ -77,5 +76,8 @@ PRINTL("Result: " + num);
 
 FLOAT decimal = safeReadFloat("Decimal: ");
 PRINTL("Result: " + decimal);
+
+INT intRetry = readWithRetry("Number (with retry): ", 5);
+PRINTL("Result: " + intRetry);
 
 PRINTL("\n=== Test Complete ===");

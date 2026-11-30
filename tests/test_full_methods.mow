@@ -58,7 +58,7 @@ PRINTL("Rounded: " + rounded);
 // ===== TESTS WITH BOOLEANS =====
 PRINTL("");
 PRINTL("===== TESTS WITH BOOLEANS =====");
-BOOL flag = 1;
+BOOL flag = TRUE;
 INT flagInt = (flag).INT();
 PRINTL("Boolean to INT: " + flagInt);
 STR flagStr = (flag).STR();

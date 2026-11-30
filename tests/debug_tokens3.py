@@ -8,4 +8,4 @@ alice.name = "Alice";
 
 tokens = MI.Tokenize(code, "test.mow")
 for t in tokens:
-    print(f"{t.type:20} | {t.value:15} | aux={t.aux}")
+  print(f"{t.type:20} | {t.value:15} | aux={t.aux}")

@@ -1,6 +1,6 @@
 CLASS Person {
-    STR name;
-    INT age;
+  STR name;
+  INT age;
 }
 
 Person alice;

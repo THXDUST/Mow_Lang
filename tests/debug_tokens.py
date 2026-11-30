@@ -8,4 +8,4 @@ ml.Tokens = tokens
 ml.GLOBALS["LINES"] = code.split('\n')
 
 for i, t in enumerate(tokens):
-    print(f'{i}: {t.type:20s} {str(t.aux)[:20] or str(t.value)[:20]}')
+  print(f'{i}: {t.type:20s} {str(t.aux)[:20] or str(t.value)[:20]}')

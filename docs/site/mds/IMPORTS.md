@@ -106,6 +106,95 @@ PRINTL(exp_val);
 PRINTL(log_val);
 ```
 
+## TIME Module
+
+Import with `IMPORT("TIME");`.
+
+### TIME.TIME
+
+Pass any number of separate, case-sensitive field selectors to return a list
+in the requested order, including repeated selectors. Alternatively, pass one
+format string such as `"D/T/Y S"` to return a string with the selected values
+inserted at their positions.
+
+| Selector | Value |
+|----------|-------|
+| `"H"` | Hour (0–23) |
+| `"M"` | Minute (0–59) |
+| `"S"` | Second (0–59) |
+| `"m"` | Millisecond (0–999) |
+| `"Y"` | Year |
+| `"T"` | Month (1–12) |
+| `"D"` | Day of month (1–31) |
+
+Optionally pass one timezone anywhere among the arguments: `"LTZ"` uses the
+device's local timezone (the default), `"UTZ"` uses GMT 0, and an integer
+from -23 to 23 specifies a fixed offset from GMT in hours. A timezone adds
+no element to the result. No field selectors returns `[]`.
+
+Selectors are also available as constants: `TIME.H`, `TIME.m`, `TIME.LTZ`, etc.
+
+In a format string, each selector character is replaced by its numeric value;
+other characters (such as spaces, slashes, colons and dots) are preserved.
+By default, `FULL` mode pads month, day, hour and minute to two digits and
+milliseconds to three digits. Year, seconds and other values keep their natural
+width. Pass `"TRIMMED"` as a separate argument after the format string to omit
+that padding. A single selector such as `"Y"` still returns a list.
+Format strings cannot be mixed with separate selectors or other format strings.
+The timezone and format mode are separate arguments and may appear in either
+order after the format string.
+
+```mowlang
+IMPORT("TIME");
+LIST date = TIME.TIME("Y", "D");             // [year, day], local timezone
+LIST clock = TIME.TIME("H", "M", "S", "m", "UTZ");
+LIST offset = TIME.TIME("Y", "T", "D", "H", -3);
+STR formatted = TIME.TIME("D/T/Y S", "LTZ");  // e.g. "30/11/2026 16"
+STR timestamp = TIME.TIME("Y/T/D H:M:S.m", -3); // e.g. "2026/01/01 06:01:12.006"
+STR compact = TIME.TIME("Y/T/D H:M:S.m", "TRIMMED", -3); // e.g. "2026/1/1 6:1:12.6"
+```
+
+### TIME.WAIT
+
+`TIME.WAIT(seconds)` pauses execution; fractional seconds are supported.
+Its existing behavior is unchanged.
+
+### TIME.STOPWATCH
+
+Start with `TIME.STOPWATCH("START")` or `TIME.STOPWATCH(TRUE)`.
+Stop with `TIME.STOPWATCH("STOP")` or `TIME.STOPWATCH(FALSE)`.
+Read elapsed time without stopping with `TIME.STOPWATCH("READ")`.
+Repeated reads keep counting from the original start and use the same list
+format as stopping. Reading an inactive stopwatch raises an error.
+Integers `1` and `0` also start and stop, respectively.
+
+Starting returns no value. Stopping returns elapsed time as a list, ordered
+from the largest elapsed unit down to milliseconds. Leading zero units
+are omitted; all smaller units are retained, including zeroes:
+
+| Elapsed time | Result |
+|--------------|--------|
+| 250 milliseconds | `[250]` |
+| 10 seconds | `[10, 0]` |
+| 1 minute | `[1, 0, 0]` |
+| 1 hour | `[1, 0, 0, 0]` |
+| 1 day | `[1, 0, 0, 0, 0]` |
+
+The full order is days, hours, minutes, seconds, milliseconds. Days are
+24 hours; months and years are excluded because their lengths vary.
+Sub-millisecond fractions are truncated. Timing uses a monotonic clock,
+so system date or timezone changes do not affect elapsed time.
+
+Starting an active stopwatch or stopping an inactive one raises an error.
+After stopping, it can be started again. Each import creates a new stopwatch.
+
+```mowlang
+TIME.STOPWATCH("START");
+TIME.WAIT(1.25);
+LIST partial = TIME.STOPWATCH("READ");  // keeps counting
+LIST elapsed = TIME.STOPWATCH("STOP");  // approximately [1, 250]
+```
+
 ## Custom Modules
 
 ### Creating a Module

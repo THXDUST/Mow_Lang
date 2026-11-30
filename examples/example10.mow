@@ -1,35 +1,34 @@
-ALLOC 8
+LIST stack = [];
 
---> Pushes 2 strings into memory
-PUSH HELLO WORLD 1
-PUSH HELLO WORLD 2
+// Condition doesn't match
+IF (1 == 2) {
+  stack.APPEND(1);
 
---> Stores the 2nd string
-STORE a
+  // Condition matches
+  IF (1 == 1) {
+    stack.APPEND(3);
 
---> Pushes 2 more strings into memory
-PUSH HELLO WORLD 3
-PUSH HELLO WORLD 4
+    IF (1 = 3) {
+      stack.APPEND(5);
+    }
+  }
+} ELSE {
+  stack.APPEND(2);
 
---> Stores the 2nd string
-STORE b
+  // Condition matches
+  IF (2 == 2) {
+    stack.APPEND(4);
 
---> Pushes 1 string and 1 integer into memory
-PUSH HELLO WORLD 5
-PUSH 102121
+    // Condition doesn't matches
+    IF (2 == 4) {
+      stack.APPEND(6);
+    }
+  }
+}
 
---> Clear the memory
-CLEAR
+PRINTL(stack);
+EXIT(0);
 
---> Prints the memory
-PRINT.STACK
-
---> Waits 1.5 seconds
-WAIT 1.5
-
---> Prints the 2 stored variables
-PRINT a
-PRINT b
-
---> Exits the program
-EXIT
+/* EXPECTED OUTPUT AS IS:
+[2, 4]
+*/

@@ -12,7 +12,7 @@ class MowLangInfo:
 
   def Update(self) -> None:
     try:
-      with open(MI.os.path.dirname(MI.os.path.abspath(__file__))+"/VERSION") as f:
+      with open(MI.os.path.dirname(MI.os.path.abspath(__file__))+"/VERSION.txt") as f:
         data = f.readlines()
         self.VERSION = data[0].strip()
         self.BUILD = int(data[1].strip())
@@ -179,6 +179,8 @@ def Tokenize(FILE:str):
         buffer += ch
       elif ch == '.':
         try:
+          if i + 1 >= len(FILE) or not FILE[i + 1].isdigit():
+            raise ValueError
           float(buffer)
           buffer+=ch
         except ValueError:
@@ -967,10 +969,10 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
           continue
 
         elif token.aux == keywords[10]:  # BREAK
-          raise MI.BreakException()
+          raise MI.BreakException(token)
 
         elif token.aux == keywords[11]:  # CONTINUE
-          raise MI.ContinueException()
+          raise MI.ContinueException(token)
 
         elif token.aux == keywords[12]:  # BREAKPOINT
           if i >= len(Tokens):
@@ -1145,9 +1147,6 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
             def _wrap_sqrt(x):
               return m.sqrt(x)
 
-            def _wrap_pow(x, y):
-              return make_wrapper.pow(x, y)
-
             def _wrap_log(x, base=None):
               return m.log(x) if base is None else m.log(x, base)
 
@@ -1165,7 +1164,7 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
               "MIN": _wrap_min,
               "SQRT": _wrap_sqrt,
               "ABS": abs,
-              "POW": _wrap_pow,
+              "POW": m.pow,
               "CEIL": m.ceil,
               "FLOOR": m.floor,
               "ROUND": round,
@@ -1187,24 +1186,20 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
             GLOBALS["VARIABLES"][modname] = MI.Variable(modname, _ModuleObj(math_attrs), False, "MODULE")
           elif modname == "RANDOM":
             r = MI.random
-            def _wrap_max(*a):
-              if len(a) == 1 and isinstance(a[0], (list, tuple)):
-                return max(a[0])
-              return max(a)
-
             rnd_attrs = {
               "RANDINT": r.randint,
               "RANDOM": r.random,
               "RANDFLOAT": r.uniform,
               "CHOICE": r.choice
             }
-
             class _ModuleObj:
               def __init__(self, attrs):
                 self.attributes = attrs
 
             # create variable directly to avoid strict type enforcement for module objects
             GLOBALS["VARIABLES"][modname] = MI.Variable(modname, _ModuleObj(rnd_attrs), False, "MODULE")
+          elif modname == "TIME":
+            GLOBALS["VARIABLES"][modname] = MI.Variable(modname, MI.TimeModule(), False, "MODULE")
           else:
             base_dir = MI.os.path.dirname(GLOBALS.get("FILE", MI.os.getcwd())) if GLOBALS.get("FILE") else MI.os.getcwd()
             candidates = [modname, f"{modname}.mow", f"{modname.lower()}.mow", f"{modname.upper()}.mow"]
@@ -1839,6 +1834,8 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
               else:
                 try:
                   val = MI.EvalExpr(expr, GLOBALS, GLOBALS["LINES"])
+                except (MI.MowException, RecursionError):
+                  raise
                 except Exception as e:
                   val, s = MI.Convert("".join([str(t.aux) for t in expr]), VAR_TYPE, False, token.line, token.char_pos, GLOBALS, expr[0] if expr else token)
                   if not s:
@@ -1861,6 +1858,7 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
           if func is None:
             MI.ThrowNameError(f"Function '{func_name}' not defined", token, GLOBALS)
 
+          i += 1  # Skip the call's opening parenthesis before parsing arguments.
           args_exprs = []
           expr = []
           depth = 0
@@ -2362,6 +2360,8 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
                 else:
                   try:
                     val = MI.EvalExpr(expr, GLOBALS, GLOBALS["LINES"])
+                  except (MI.MowException, RecursionError):
+                    raise
                   except Exception as e:
                     val, s = MI.Convert("".join([str(t.aux) for t in expr]), VAR_TYPE, False, token.line, token.char_pos, GLOBALS, expr[0] if expr else token)
                     if not s:
@@ -2382,6 +2382,15 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
             MI.GetVariable(GLOBALS, token.aux, token)
             continue
     
+    except (MI.BreakException, MI.ContinueException) as control_exc:
+      if not is_top_level:
+        raise
+      keyword = "BREAK" if isinstance(control_exc, MI.BreakException) else "CONTINUE"
+      MI.ThrowSyntaxError(f"{keyword} outside loop", control_exc.args[0], GLOBALS)
+    except RecursionError:
+      if not is_top_level:
+        raise
+      MI.ThrowRuntimeError("Maximum recursion depth exceeded", CURRENT_TOKEN, GLOBALS)
     except MI.GotoException as goto_exc:
       # Only catch GOTO if we're at top level (where labels were registered)
       if is_top_level:

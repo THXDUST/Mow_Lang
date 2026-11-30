@@ -1,91 +1,84 @@
-ALLOC 256
---> Allocate memory before executing any commands
+// TO RUN THIS FILE CORRECTLY, USE --debug ARGUMENT IN THE CLI
 
-PUSH 5
-PUSH 10
-ADD
-PRINT 0
---> Should print 15 (5 + 10)
+IMPORT("RANDOM");
+IMPORT("TIME");
 
-PUSH 20
-PUSH 3
-SUB
-PRINT 0
---> Should print 17 (20 - 3)
+LIST stack = [];
 
-PUSH 6
-PUSH 7
-MUL
-PRINT 0
---> Should print 42 (6 * 7)
+stack.APPEND(5);
+stack.APPEND(10);
+stack.APPEND(stack.POP() + stack.POP());
+PRINTL(stack.POP()); // Should print 15 (10 + 5)
 
-PUSH 50
-PUSH 2
-DIV
-PRINT 0
---> Should print 25 (50 / 2)
+stack.APPEND(3);
+stack.APPEND(20);
+stack.APPEND(stack.POP() - stack.POP());
+PRINTL(stack.POP()); // Should print 17 (20 - 3)
 
-PUSH 10
-PUSH 3
-MOD
-PRINT 0
---> Should print 1 (10 % 3)
+stack.APPEND(6);
+stack.APPEND(7);
+stack.APPEND(stack.POP() * stack.POP());
+PRINTL(stack.POP()); // Should print 42 (7 * 6)
 
-PUSH 2
-PUSH 3
-EXP
-PRINT 0
---> Should print 8 (2^3)
+stack.APPEND(2);
+stack.APPEND(50);
+stack.APPEND(stack.POP() / stack.POP());
+PRINTL(stack.POP()); // Should print 25 (50 / 2)
 
-STORE myVar
---> Storing the last result (8) in variable "myVar"
+stack.APPEND(3);
+stack.APPEND(10);
+stack.APPEND(stack.POP() % stack.POP());
+PRINTL(stack.POP()); // Should print 1 (10 % 3)
 
-PRINT.VARS
---> Should print: myVar = 8
+stack.APPEND(3);
+stack.APPEND(2);
+stack.APPEND(stack.POP() ^ stack.POP());
+PRINTL(stack[0]); // Should print 8 (2^3)
 
-PUSH 100
-PUSH 200
-SWAP
-PRINT 0
---> Should print 100 (after swap, top is 100)
+LABEL("L1");
+IF (stack[0] == 0) {
+  PRINTL("This code is located before myVar declaration!");
+  stack[0] = 20;
+  GOTO("L2");
+}
 
-DUP
-PRINT 0
---> Should print 100 (duplicate top value)
+INT myVar = stack.POP(); // Storing the last result (8) in variable "myVar"
 
-PUSH 0
-PRINT "Pre skip"
-JUMP_EQ_0 L1
-PRINT "This won't be printed"
-EXIT
+BREAKPOINT(); // Should show that myVar = 8
 
-L1:
-ADD
-PRINT "Jump successful!"
+LABEL("L2");
+IF (stack.LENGTH() == 0) {
+  stack.APPEND(0);
+  PRINTL("Pre skip");
+  GOTO("L1");
+  PRINTL("This won't be printed");
+} ELSE {
+  PRINTL("If you're reading this, the label jump maneuver was successful!");
+}
 
-PUSH 30
-PUSH 5
-JUMP_GT_0 L2
-PRINT "This won't be printed either"
+PRINTL(RANDOM.RANDINT(1, 100)); // Should print a random number between 1 and 100
+PRINTL(TIME.TIME(0, "Y/T/D H:M:S.m", "FULL")); // Print full date and time in UTC
 
-L2:
-PRINT "Jump greater than 0 successful!"
+TIME.WAIT(2); // Pauses execution for 2 seconds
+PRINTL("Waited 2 seconds.");
 
-RANDOM 1 100
-PRINT 0
---> Should print a random number between 1 and 100
+stack.CLEAR();
+PRINTL(stack); // Should print "[]", stack is empty
+EXIT(0);
 
-TIME UTC FULL
---> Print full date and time in UTC
-
-PRINT 0
-
-WAIT 2
---> Pause execution for 2 seconds
-
-PRINT "Waited 2 seconds"
-
-CLEAR
-PRINT.STACK
---> Should print "Stack: []" (stack is empty)
-EXIT
+/* EXPECTED OUTPUT AS IS:
+SINCE IT USES DATES AND RANDOM NUMBERS, EXPECT DIFFERENT NUMBERS IN SOME PARTS, OUTPUT WITHOUT --debug PARAMETER
+15
+17
+42
+25.0
+1
+8
+Pre skip
+This code is located before myVar declaration!
+If you're reading this, the label jump maneuver was successful!
+59
+2026/11/30 20:19:09.492
+Waited 2 seconds.
+[]
+*/

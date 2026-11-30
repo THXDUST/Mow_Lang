@@ -326,16 +326,16 @@ PRINTL("");
 // ============================================
 PRINTL("--- Test 26: Complex Nested Logic ---");
 FOR (INT x = 0; x < 3; x = x + 1) {
-    IF (x == 0) {
-        PRINTL("x is zero");
-    } ELSEIF (x == 1) {
-        PRINTL("x is one");
-        FOR (INT y = 0; y < 2; y = y + 1) {
-            PRINTL("  Nested y: " + y);
-        }
-    } ELSE {
-        PRINTL("x is two");
+  IF (x == 0) {
+    PRINTL("x is zero");
+  } ELSEIF (x == 1) {
+    PRINTL("x is one");
+    FOR (INT y = 0; y < 2; y = y + 1) {
+      PRINTL("  Nested y: " + y);
     }
+  } ELSE {
+    PRINTL("x is two");
+  }
 }
 PRINTL("");
 
@@ -344,10 +344,10 @@ PRINTL("");
 // ============================================
 PRINTL("--- Test 27: Chained Function Calls ---");
 FUNCTION INT double27(x: INT) {
-    RETURN(x * 2);
+  RETURN(x * 2);
 }
 FUNCTION INT addTen27(x: INT) {
-    RETURN(x + 10);
+  RETURN(x + 10);
 }
 PRINTL("addTen(double(5)) = " + addTen27(double27(5)));
 PRINTL("");

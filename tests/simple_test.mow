@@ -2,7 +2,7 @@
 STR text = "hello";
 PRINTL(text.UPPER());
 
-INT num = 42;
+INT num = -42;
 PRINTL(num.ABS());
 
 LIST arr = [1, 2, 3];

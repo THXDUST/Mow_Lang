@@ -7,25 +7,25 @@ PRINTL("\nTest 1: AND operator (&&)");
 BOOL a = TRUE;
 BOOL b = TRUE;
 IF (a && b) {
-    PRINTL("TRUE && TRUE = TRUE");
+  PRINTL("TRUE && TRUE = TRUE");
 }
 
 a = TRUE;
 b = FALSE;
 IF (!(a && b)) {
-    PRINTL("TRUE && FALSE = FALSE");
+  PRINTL("TRUE && FALSE = FALSE");
 }
 
 a = FALSE;
 b = TRUE;
 IF (!(a && b)) {
-    PRINTL("FALSE && TRUE = FALSE");
+  PRINTL("FALSE && TRUE = FALSE");
 }
 
 a = FALSE;
 b = FALSE;
 IF (!(a && b)) {
-    PRINTL("FALSE && FALSE = FALSE");
+  PRINTL("FALSE && FALSE = FALSE");
 }
 
 // Test 2: OR operator (||)
@@ -33,25 +33,25 @@ PRINTL("\nTest 2: OR operator (||)");
 a = TRUE;
 b = TRUE;
 IF (a || b) {
-    PRINTL("TRUE || TRUE = TRUE");
+  PRINTL("TRUE || TRUE = TRUE");
 }
 
 a = TRUE;
 b = FALSE;
 IF (a || b) {
-    PRINTL("TRUE || FALSE = TRUE");
+  PRINTL("TRUE || FALSE = TRUE");
 }
 
 a = FALSE;
 b = TRUE;
 IF (a || b) {
-    PRINTL("FALSE || TRUE = TRUE");
+  PRINTL("FALSE || TRUE = TRUE");
 }
 
 a = FALSE;
 b = FALSE;
 IF (!(a || b)) {
-    PRINTL("FALSE || FALSE = FALSE");
+  PRINTL("FALSE || FALSE = FALSE");
 }
 
 // Test 3: Complex expressions with AND/OR
@@ -61,17 +61,17 @@ INT y = 10;
 INT z = 15;
 
 IF (x < y && y < z) {
-    PRINTL("5 < 10 AND 10 < 15 = TRUE");
+  PRINTL("5 < 10 AND 10 < 15 = TRUE");
 }
 
 IF (x > y || y > z) {
-    PRINTL("5 > 10 OR 10 > 15 = FALSE");
+  PRINTL("5 > 10 OR 10 > 15 = FALSE");
 } ELSE {
-    PRINTL("5 > 10 OR 10 > 15 = FALSE");
+  PRINTL("5 > 10 OR 10 > 15 = FALSE");
 }
 
 IF (x < y || z < y) {
-    PRINTL("5 < 10 OR 15 < 10 = TRUE");
+  PRINTL("5 < 10 OR 15 < 10 = TRUE");
 }
 
 // Test 4: Using with integers (0 = false, non-zero = true)
@@ -80,13 +80,13 @@ INT num1 = 5;
 INT num2 = 0;
 
 IF (num1 && num2) {
-    PRINTL("5 && 0 = should be false");
+  PRINTL("5 && 0 = should be false");
 } ELSE {
-    PRINTL("5 && 0 = FALSE");
+  PRINTL("5 && 0 = FALSE");
 }
 
 IF (num1 || num2) {
-    PRINTL("5 || 0 = TRUE");
+  PRINTL("5 || 0 = TRUE");
 }
 
 // Test 5: Assignment with logical operators

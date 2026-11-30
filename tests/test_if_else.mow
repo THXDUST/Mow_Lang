@@ -4,49 +4,49 @@
 PRINTL("Test 1: IF true");
 INT x = 5;
 IF (x > 0) {
-    PRINTL("x is positive");
+  PRINTL("x is positive");
 };
 
 /* Test 2: Simple IF false */
 PRINTL("\nTest 2: IF false");
 INT y = -3;
 IF (y > 0) {
-    PRINTL("y is positive");
+  PRINTL("y is positive");
 };
 
 /* Test 3: IF with ELSE */
 PRINTL("\nTest 3: IF with ELSE");
 INT z = -5;
 IF (z > 0) {
-    PRINTL("z is positive");
+  PRINTL("z is positive");
 } ELSE {
-    PRINTL("z is not positive");
+  PRINTL("z is not positive");
 };
 
 /* Test 4: IF with multiple ELSEIF */
 PRINTL("\nTest 4: IF with multiple ELSEIF");
 INT num = 0;
 IF (num > 0) {
-    PRINTL("num is positive");
+  PRINTL("num is positive");
 } ELSEIF (num < 0) {
-    PRINTL("num is negative");
+  PRINTL("num is negative");
 } ELSE {
-    PRINTL("num is zero");
+  PRINTL("num is zero");
 };
 
 /* Test 5: ELSEIF chain */
 PRINTL("\nTest 5: ELSEIF chain");
 INT grade = 75;
 IF (grade >= 90) {
-    PRINTL("Grade: A");
+  PRINTL("Grade: A");
 } ELSEIF (grade >= 80) {
-    PRINTL("Grade: B");
+  PRINTL("Grade: B");
 } ELSEIF (grade >= 70) {
-    PRINTL("Grade: C");
+  PRINTL("Grade: C");
 } ELSEIF (grade >= 60) {
-    PRINTL("Grade: D");
+  PRINTL("Grade: D");
 } ELSE {
-    PRINTL("Grade: F");
+  PRINTL("Grade: F");
 };
 
 /* Test 6: Nested IF */
@@ -54,9 +54,9 @@ PRINTL("\nTest 6: Nested IF");
 INT a = 10;
 INT b = 5;
 IF (a > 0) {
-    IF (b > 0) {
-        PRINTL("Both a and b are positive");
-    };
+  IF (b > 0) {
+    PRINTL("Both a and b are positive");
+  };
 };
 
 PRINTL("\nAll tests completed!");

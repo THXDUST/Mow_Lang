@@ -4,3 +4,9 @@ PRINTL(result1);
 
 INT result2 = (-99).ABS();
 PRINTL(result2);
+
+INT result3 = -12.ABS();
+PRINTL(result3);
+
+INT result4 = -65.ABS();
+PRINTL(result4);

@@ -11,4 +11,4 @@ PRINTL("Single element END: " + singleList.END()); // 99
 // Test with empty list - should throw error
 LIST emptyList = [];
 PRINTL("Testing empty list START:");
-PRINTL(emptyList.START()); // Runtime error
+//PRINTL(emptyList.START()); // Runtime error

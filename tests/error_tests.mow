@@ -50,8 +50,8 @@ PRINTL("");
 // ERROR TEST 7: Wrong Number of Arguments
 // ============================================
 // PRINTL("--- Error Test 7: Wrong Argument Count ---");
-// FUNCTION INT test(INT x, INT y) {
-//     RETURN(x + y);
+// FUNCTION INT test(x: INT, y: INT) {
+//   RETURN(x + y);
 // }
 // INT result = test(5);
 
@@ -97,10 +97,10 @@ PRINTL("");
 // ERROR TEST 14: Recursive Depth Limit
 // ============================================
 // PRINTL("--- Error Test 14: Stack Overflow ---");
-// FUNCTION INT infiniteRecursion(INT n) {
-//     RETURN(infiniteRecursion(n + 1));
+// FUNCTION INT infiniteRecursion(n: INT) {
+//   RETURN(infiniteRecursion(n));
 // }
-// infiniteRecursion(0);
+// infiniteRecursion(10);
 
 PRINTL("No errors - all tests commented out");
 PRINTL("Uncomment ONE test at a time to verify error handling");

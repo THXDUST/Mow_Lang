@@ -12,7 +12,7 @@ PRINTL("");
 PRINTL("--- Stress Test 1: Large Loop (10000 iterations) ---");
 INT count = 0;
 FOR (INT i = 0; i < 10000; i = i + 1) {
-    count = count + 1;
+  count = count + 1;
 }
 PRINTL("Completed: " + count + " iterations");
 PRINTL("");
@@ -22,10 +22,10 @@ PRINTL("");
 // ============================================
 PRINTL("--- Stress Test 2: Deep Recursion (fibonacci) ---");
 FUNCTION INT fib(n: INT) {
-    IF (n <= 1) {
-        RETURN(n);
-    }
-    RETURN(fib(n - 1) + fib(n - 2));
+  IF (n <= 1) {
+    RETURN(n);
+  }
+  RETURN(fib(n - 1) + fib(n - 2));
 }
 PRINTL("fib(20) = " + fib(20));
 PRINTL("");
@@ -36,12 +36,12 @@ PRINTL("");
 PRINTL("--- Stress Test 3: Large List Operations ---");
 LIST bigList = [];
 FOR (INT i = 0; i < 100; i = i + 1) {
-    bigList.APPEND(i ^ 2);
+  bigList.APPEND(i ^ 2);
 }
 PRINTL("Created list with 10 elements");
 INT sum = 0;
 FOR (item : bigList) {
-    sum = sum + item;
+  sum = sum + item;
 }
 PRINTL("Sum of all elements: " + sum);
 PRINTL("");
@@ -52,9 +52,9 @@ PRINTL("");
 PRINTL("--- Stress Test 4: Nested Loops (100x100) ---");
 INT operations = 0;
 FOR (INT i = 0; i < 100; i = i + 1) {
-    FOR (INT j = 0; j < 100; j = j + 1) {
-        operations = operations + 1;
-    }
+  FOR (INT j = 0; j < 100; j = j + 1) {
+    operations = operations + 1;
+  }
 }
 PRINTL("Completed: " + operations + " operations");
 PRINTL("");
@@ -64,11 +64,11 @@ PRINTL("");
 // ============================================
 PRINTL("--- Stress Test 5: Many Function Calls ---");
 FUNCTION INT identity(x: INT) {
-    RETURN(x);
+  RETURN(x);
 }
 INT calls = 0;
 FOR (INT i = 0; i < 1000; i = i + 1) {
-    calls = identity(i);
+  calls = identity(i);
 }
 PRINTL("Completed 1000 function calls");
 PRINTL("");
@@ -89,7 +89,7 @@ INT gotoCounter = 0;
 LABEL("start");
 gotoCounter = gotoCounter + 1;
 IF (gotoCounter < 100) {
-    GOTO("start");
+  GOTO("start");
 }
 PRINTL("GOTO executed " + gotoCounter + " times");
 PRINTL("");
@@ -100,7 +100,7 @@ PRINTL("");
 PRINTL("--- Stress Test 8: String Concatenation ---");
 STR longStr = "";
 FOR (INT i = 0; i < 50; i = i + 1) {
-    longStr = longStr + "x";
+  longStr = longStr + "x";
 }
 PRINTL("String length: " + LEN(longStr));
 PRINTL("");
@@ -113,7 +113,7 @@ DICT largeDict = {"0": 0, "1": 3, "2": 6, "3": 9, "4": 12};
 PRINTL("Dictionary with entries created");
 INT dictSum = 0;
 FOR (key, val : largeDict) {
-    dictSum = dictSum + val;
+  dictSum = dictSum + val;
 }
 PRINTL("Sum of all values: " + dictSum);
 PRINTL("");
@@ -125,11 +125,11 @@ PRINTL("--- Stress Test 10: Mixed Operations ---");
 IMPORT("MATH");
 INT mixed = 0;
 FOR (INT i = 0; i < 100; i = i + 1) {
-    IF (i % 2 == 0) {
-        mixed = mixed + MATH.SQRT(i * i);
-    } ELSE {
-        mixed = mixed + MATH.ABS(0 - i);
-    }
+  IF (i % 2 == 0) {
+    mixed = mixed + MATH.SQRT(i * i);
+  } ELSE {
+    mixed = mixed + MATH.ABS(0 - i);
+  }
 }
 PRINTL("Mixed operations result: " + mixed);
 PRINTL("");

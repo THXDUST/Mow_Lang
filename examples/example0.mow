@@ -2,10 +2,10 @@ DEFINE InputPrompt "-> ";
 
 LIST Stack = [2];   // Stack substitute
 
-Stack[0] = Stack[0]-1;
+Stack[0] = Stack[0] - 1;
 
 FUNCTION INT testA(b: INT) {
-  RETURN(b+1);
+  RETURN(b + 1);
 }
 
 FUNCTION INT testB(a: INT) {

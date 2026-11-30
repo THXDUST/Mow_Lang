@@ -40,38 +40,38 @@ PRINTL("Negative float: " + negFloat); // -2.5
 // Test 4: Relational and Logical Operators
 PRINTL("\n=== Test 4: Relational & Logical Operators ===");
 IF (5 > 3) {
-    PRINTL("5 > 3: TRUE"); // Should print
+  PRINTL("5 > 3: TRUE"); // Should print
 }
 IF (5 < 3) {
-    PRINTL("5 < 3: TRUE"); // Should NOT print
+  PRINTL("5 < 3: TRUE"); // Should NOT print
 } ELSE {
-    PRINTL("5 < 3: FALSE"); // Should print
+  PRINTL("5 < 3: FALSE"); // Should print
 }
 IF (5 == 5) {
-    PRINTL("5 == 5: TRUE"); // Should print
+  PRINTL("5 == 5: TRUE"); // Should print
 }
 IF (5 != 3) {
-    PRINTL("5 != 3: TRUE"); // Should print
+  PRINTL("5 != 3: TRUE"); // Should print
 }
 
 // Test 5: IF/ELSE/ELSEIF
 PRINTL("\n=== Test 5: IF/ELSE/ELSEIF ===");
 INT score = 85;
 IF (score >= 90) {
-    PRINTL("Grade: A"); // Should NOT print
+  PRINTL("Grade: A"); // Should NOT print
 } ELSEIF (score >= 80) {
-    PRINTL("Grade: B"); // Should print
+  PRINTL("Grade: B"); // Should print
 } ELSEIF (score >= 70) {
-    PRINTL("Grade: C"); // Should NOT print
+  PRINTL("Grade: C"); // Should NOT print
 } ELSE {
-    PRINTL("Grade: F"); // Should NOT print
+  PRINTL("Grade: F"); // Should NOT print
 }
 
 // Test 6: FOR Loop (3 parts)
 PRINTL("\n=== Test 6: FOR Loop (3 parts) ===");
 PRINTL("Counting 0 to 4:");
 FOR (INT i = 0; i < 5; i = i + 1) {
-    PRINTL(i); // 0 | 1 | 2 | 3 | 4
+  PRINTL(i); // 0 | 1 | 2 | 3 | 4
 }
 
 // Test 7: FOR Loop with List Iteration
@@ -79,7 +79,7 @@ PRINTL("\n=== Test 7: FOR Loop (List Iteration) ===");
 LIST colors = ["red", "green", "blue"];
 PRINTL("Colors:");
 FOR (CONST color : colors) {
-    PRINTL("- " + color); // - red | - green | - blue
+  PRINTL("- " + color); // - red | - green | - blue
 }
 
 // Test 8: FOR Loop with Dict Iteration
@@ -87,7 +87,7 @@ PRINTL("\n=== Test 8: FOR Loop (Dict Iteration) ===");
 DICT person = {"name": "Bob", "age": 30, "city": "NYC"};
 PRINTL("Person details:");
 FOR (CONST key, CONST val : person) {
-    PRINTL(key + ": " + val); // name: Bob | age: 30 | city: NYC
+  PRINTL(key + ": " + val); // name: Bob | age: 30 | city: NYC
 }
 
 // Test 9: WHILE Loop
@@ -95,18 +95,18 @@ PRINTL("\n=== Test 9: WHILE Loop ===");
 INT counter = 0;
 PRINTL("WHILE loop countdown:");
 WHILE (counter < 3) {
-    PRINTL("Counter: " + counter); // Counter: 0 | Counter: 1 | Counter: 2
-    counter = counter + 1;
+  PRINTL("Counter: " + counter); // Counter: 0 | Counter: 1 | Counter: 2
+  counter = counter + 1;
 }
 
 // Test 10: Functions
 PRINTL("\n=== Test 10: Functions ===");
 FUNCTION INT add(x: INT, y: INT) {
-    RETURN(x + y);
+  RETURN(x + y);
 }
 
 FUNCTION STR greet(name: STR) {
-    RETURN("Hello, " + name + "!");
+  RETURN("Hello, " + name + "!");
 }
 
 INT sum = add(5, 7);
@@ -117,7 +117,7 @@ PRINTL(greeting); // Hello, World!
 // Test 11: Function with Default Parameters
 PRINTL("\n=== Test 11: Function with Defaults ===");
 FUNCTION INT multiply(a: INT, b: INT = 2) {
-    RETURN(a * b);
+  RETURN(a * b);
 }
 
 INT result5 = multiply(3, 4);
@@ -185,12 +185,12 @@ PRINTL("EVAL('3.14159 * 2') = " + evalFloat); // EVAL('3.14159 * 2') = 6.28318
 // Test 18: Classes and Instances
 PRINTL("\n=== Test 18: Classes ===");
 CLASS Person {
-    STR name;
-    INT age;
+  STR name;
+  INT age;
 
-    FUNCTION VOID introduce() {
-        PRINTL("Hi, my name is " + this.name);
-    }
+  FUNCTION VOID introduce() {
+    PRINTL("Hi, my name is " + this.name);
+  }
 }
 
 Person alice;
@@ -204,29 +204,29 @@ alice.introduce(); // Hi, my name is Alice
 PRINTL("\n=== Test 19: BREAK ===");
 PRINTL("Loop with BREAK at 3:");
 FOR (INT j = 0; j < 10; j = j + 1) {
-    IF (j == 3) {
-        BREAK;
-    }
-    PRINTL(j); // 0 | 1 | 2
+  IF (j == 3) {
+    BREAK;
+  }
+  PRINTL(j); // 0 | 1 | 2
 }
 
 // Test 20: CONTINUE in Loop
 PRINTL("\n=== Test 20: CONTINUE ===");
 PRINTL("Loop with CONTINUE (skip even):");
 FOR (INT k = 0; k < 6; k = k + 1) {
-    IF (k % 2 == 0) {
-        CONTINUE;
-    }
-    PRINTL(k); // 1 | 3 | 5
+  IF (k % 2 == 0) {
+    CONTINUE;
+  }
+  PRINTL(k); // 1 | 3 | 5
 }
 
 // Test 21: Nested Loops
 PRINTL("\n=== Test 21: Nested Loops ===");
 PRINTL("Nested FOR loops (multiplication table 2x2):");
 FOR (INT row = 1; row <= 2; row = row + 1) {
-    FOR (INT col = 1; col <= 2; col = col + 1) {
-        PRINTL(row + " x " + col + " = " + (row * col)); // 1 x 1 = 1 | 1 x 2 = 2 | 2 x 1 = 2 | 2 x 2 = 4
-    }
+  FOR (INT col = 1; col <= 2; col = col + 1) {
+    PRINTL(row + " x " + col + " = " + (row * col)); // 1 x 1 = 1 | 1 x 2 = 2 | 2 x 1 = 2 | 2 x 2 = 4
+  }
 }
 
 // Test 22: String Escapes

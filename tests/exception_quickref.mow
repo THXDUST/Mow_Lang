@@ -4,110 +4,110 @@
 
 // BASIC PATTERN: TRY-CATCH
 TRY {
-    // Code that might throw
-    THROW ErrorType("message");
+  // Code that might throw
+  THROW ErrorType("message");
 } CATCH (ErrorType e) {
-    // Handle the error
-    PRINTL("Caught: " + e);
+  // Handle the error
+  PRINTL("Caught: " + e);
 }
 
 // PATTERN: TRY-FINALLY (Always cleanup)
 TRY {
-    // Use resource
-    open_file();
+  // Use resource
+  open_file();
 } FINALLY {
-    // Always cleanup
-    close_file();
+  // Always cleanup
+  close_file();
 }
 
 // PATTERN: TRY-CATCH-FINALLY
 TRY {
-    // Try to do something
-    risky_operation();
+  // Try to do something
+  risky_operation();
 } CATCH (ErrorType e) {
-    // Handle error
-    PRINTL("Error: " + e);
+  // Handle error
+  PRINTL("Error: " + e);
 } FINALLY {
-    // Always cleanup
-    cleanup();
+  // Always cleanup
+  cleanup();
 }
 
 // PATTERN: Multiple Exception Types
 TRY {
-    process_data();
+  process_data();
 } CATCH (ValidationError e) {
-    PRINTL("Invalid data: " + e);
+  PRINTL("Invalid data: " + e);
 } CATCH (IOError e) {
-    PRINTL("I/O problem: " + e);
+  PRINTL("I/O problem: " + e);
 } CATCH (Exception e) {
-    PRINTL("Unknown error: " + e);
+  PRINTL("Unknown error: " + e);
 }
 
 // PATTERN: Catch Without Variable
 TRY {
-    do_something();
+  do_something();
 } CATCH (SpecificError) {
-    PRINTL("Error occurred but we don't need the message");
+  PRINTL("Error occurred but we don't need the message");
 }
 
 // PATTERN: Generic Catch-All
 TRY {
-    anything();
+  anything();
 } CATCH (Exception e) {
-    // Catches ANY exception type
-    PRINTL("Caught any error: " + e);
+  // Catches ANY exception type
+  PRINTL("Caught any error: " + e);
 }
 
 // PATTERN: Exception in Function
 FUNCTION INT divide(a: INT, b: INT) {
-    IF (b == 0) {
-        THROW DivisionError("Cannot divide by zero");
-    }
-    RETURN(a / b);
+  IF (b == 0) {
+    THROW DivisionError("Cannot divide by zero");
+  }
+  RETURN(a / b);
 }
 
 TRY {
-    PRINTL(divide(10, 0));  // Will throw
+  PRINTL(divide(10, 0));  // Will throw
 } CATCH (DivisionError e) {
-    PRINTL("Error: " + e);
+  PRINTL("Error: " + e);
 }
 
 // PATTERN: Nested Exception Handling
 TRY {
-    TRY {
-        inner_code();
-    } CATCH (InnerError e) {
-        THROW OuterError("Wrapped: " + e);
-    }
+  TRY {
+    inner_code();
+  } CATCH (InnerError e) {
+    THROW OuterError("Wrapped: " + e);
+  }
 } CATCH (OuterError e) {
-    PRINTL("Final handler: " + e);
+  PRINTL("Final handler: " + e);
 }
 
 // PATTERN: Class with Exception Handling
 CLASS Resource {
-    FUNCTION VOID open() {
-        PRINTL("Opening resource");
+  FUNCTION VOID open() {
+    PRINTL("Opening resource");
+  }
+  
+  FUNCTION VOID use() {
+    IF (TRUE) {  // Simulating error condition
+      THROW ResourceError("Failed to use resource");
     }
-    
-    FUNCTION VOID use() {
-        IF (TRUE) {  // Simulating error condition
-            THROW ResourceError("Failed to use resource");
-        }
-    }
-    
-    FUNCTION VOID close() {
-        PRINTL("Closing resource");
-    }
+  }
+  
+  FUNCTION VOID close() {
+    PRINTL("Closing resource");
+  }
 }
 
 Resource res;
 TRY {
-    res.open();
-    res.use();
+  res.open();
+  res.use();
 } CATCH (ResourceError e) {
-    PRINTL("Error: " + e);
+  PRINTL("Error: " + e);
 } FINALLY {
-    res.close();
+  res.close();
 }
 
 // TIPS:

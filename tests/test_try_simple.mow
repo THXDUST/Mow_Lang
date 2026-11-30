@@ -1,5 +1,5 @@
 // Simple test to debug TRY
 PRINTL("Before TRY");
 TRY {
-    PRINTL("In TRY");
+  PRINTL("In TRY");
 }
