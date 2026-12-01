@@ -44,7 +44,6 @@ stack.APPEND(MATH.SQRT(stack.POP()));
 PRINTL("Sqaure root of 9: " + stack.POP());
 
 PRINTL("Remainder of dividing 5 by 3: " + 5 % 3);
-EXIT(0);
 
 /* EXPECTED OUTPUT AS IS:
 Importing MATH module

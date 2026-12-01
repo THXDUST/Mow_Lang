@@ -22,8 +22,6 @@ IF (stack[0] == 0){
   PRINTL("Odd.");
 }
 
-EXIT();
-
 /* EXPECTED OUTPUT AS IS:
 USING "1" AS INPUT:
 Insert a number: 1

@@ -141,7 +141,8 @@ def EvalExpr(Tokens: list[Token], Globals: dict, Lines: list[str]) -> any:
   i = 0
   while i < len(Tokens):
     # Accept either registered function names (identifier or keyword) or identifier tokens whose aux is a Python callable
-    if (i < len(Tokens) - 1 and 
+    if (i < len(Tokens) - 1 and
+      (i == 0 or Tokens[i - 1].type != "dot") and
       Tokens[i].type in ("identifier", "keyword") and 
       Tokens[i + 1].type == "left_parenthesis" and
       (callable(Tokens[i].aux) or Tokens[i].aux in Globals.get("FUNCTIONS", {}))):

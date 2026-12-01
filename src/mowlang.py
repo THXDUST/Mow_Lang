@@ -11,14 +11,21 @@ class MowLangInfo:
   RECENT_UPDATE = "2024-07-04"
 
   def Update(self) -> None:
-    try:
-      with open(MI.os.path.dirname(MI.os.path.abspath(__file__))+"/VERSION.txt") as f:
-        data = f.readlines()
+    version_paths = [MI.os.path.join(MI.os.path.dirname(MI.os.path.abspath(__file__)), "VERSION.txt")]
+    if hasattr(MI.sys, "_MEIPASS"):
+      version_paths.insert(0, MI.os.path.join(MI.sys._MEIPASS, "VERSION.txt"))
+    for version_path in version_paths:
+      try:
+        with open(version_path, encoding="utf-8") as f:
+          data = f.readlines()
+        if len(data) < 3:
+          continue
         self.VERSION = data[0].strip()
         self.BUILD = int(data[1].strip())
         self.RECENT_UPDATE = data[2].strip()
-    except FileNotFoundError:
-      pass
+        break
+      except (FileNotFoundError, ValueError):
+        continue
 
     return None
 
@@ -1231,7 +1238,7 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
             }
             # tokenize and run module code in isolated globals
             try:
-              module_tokens = MI.Tokenize(module_src)
+              module_tokens = Tokenize(module_src)
               module_tokens = MI.ClearWhitespace(module_tokens)
 
               old_globals = GLOBALS
@@ -1250,7 +1257,8 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
               def make_wrapper(n):
                 def _w(*a):
                   try:
-                    return MI.CallFunction(n, list(a), MI.Token("identifier", n, left_paren.line, left_paren.char_pos), module_globals)
+                    from MowUtils import CallFunction
+                    return CallFunction(n, list(a), MI.Token("identifier", n, left_paren.line, left_paren.char_pos), module_globals)
                   except Exception as ee:
                     raise
                 return _w
@@ -1711,7 +1719,8 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
               is_function_call = False
               func_name_token = None
               for idx, tok in enumerate(expr):
-                if (tok.type == "identifier" and 
+                if (tok.type == "identifier" and
+                  (idx == 0 or expr[idx - 1].type != "dot") and
                   tok.aux in GLOBALS["FUNCTIONS"]):
                   for j in range(idx + 1, len(expr)):
                     next_tok = expr[j]
@@ -2239,7 +2248,8 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
                 is_function_call = False
                 func_name_token = None
                 for idx, tok in enumerate(expr):
-                  if (tok.type == "identifier" and 
+                  if (tok.type == "identifier" and
+                    (idx == 0 or expr[idx - 1].type != "dot") and
                     tok.aux in GLOBALS["FUNCTIONS"]):
                     for j in range(idx + 1, len(expr)):
                       next_tok = expr[j]
@@ -2402,6 +2412,7 @@ def Run(Tokens: list[MI.Token] = [], custom_GLOBALS: dict = None):
 
 
 def ConsoleMode():
+  global LINES
   GLOBALS["FILE"] = __file__
   GLOBALS["FILE_PATHS"] = [__file__]
   now = MI.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -2419,21 +2430,51 @@ def ConsoleMode():
     line = ' '
     try:
       line = input("> ")
+      path = line.strip()
+      if len(path) >= 2 and path[0] in ('"', "'") and path[-1] == path[0]:
+        path = path[1:-1]
+      if path and (MI.os.path.isfile(path) or path.lower().endswith(".mow")):
+        file_path = MI.os.path.abspath(path)
+        if not MI.os.path.isfile(file_path):
+          print(f"File not found: {path}")
+          continue
+        try:
+          source = OpenFile(file_path)
+        except (OSError, UnicodeError) as error:
+          print(f"Could not open file '{path}': {error}")
+          GLOBALS["FILE"] = __file__
+          continue
+        LINES = source.splitlines()
+        GLOBALS["LINES"] = LINES
+        GLOBALS.pop("MAIN_TOKENS", None)
+        GLOBALS["LABELS"] = {}
+        Tokens = MI.ClearWhitespace(Tokenize(source))
+        Run(Tokens)
+        GLOBALS["FILE"] = __file__
+        GLOBALS.pop("MAIN_TOKENS", None)
+        GLOBALS["LABELS"] = {}
+        continue
       GLOBALS["LINES"] = [line]
+      GLOBALS.pop("MAIN_TOKENS", None)
+      GLOBALS["LABELS"] = {}
       Tokens = Tokenize(line)
+      Tokens = MI.ClearWhitespace(Tokens)
       Run(Tokens)
     except KeyboardInterrupt:
       t = MI.Token("empty", ' ', 1, 1, 0, ' ')
+      GLOBALS["LINES"] = [line]
       MI.ThrowKeyboardInterruptError("Keyboard forced interruption.", t, {"FILE": __file__, "LINES": [line]})
+    except EOFError:
+      return
 
 
 def Main():
   global LINES, CURRENT_TOKEN, GLOBALS
   DefineDefaultVariables()
-  if len(GLOBALS["FILE_PATHS"]) < 1:
-    ConsoleMode()
-    quit(0)
   try:
+    if len(GLOBALS["FILE_PATHS"]) < 1:
+      ConsoleMode()
+      return
     for FILE in GLOBALS["FILE_PATHS"]:
       FILE = MI.os.path.abspath(FILE)
       FILE = OpenFile(FILE)
@@ -2447,7 +2488,9 @@ def Main():
   except MI.MowException as mow_exc:
     MI.MowLangException(mow_exc.exception_type, mow_exc.message, mow_exc.token or CURRENT_TOKEN, GLOBALS["FILE"], GLOBALS["LINES"])
   except KeyboardInterrupt:
-    MI.ThrowKeyboardInterruptError("Keyboard forced interruption.", CURRENT_TOKEN, GLOBALS)
+    token = CURRENT_TOKEN or MI.Token("empty", " ", 1, 1, 0, " ")
+    lines = GLOBALS["LINES"] or [" "]
+    MI.MowLangException("KeyboardInterruptError", "Keyboard forced interruption.", token, GLOBALS["FILE"], lines)
 
 
 if __name__ == "__main__":

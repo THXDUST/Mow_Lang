@@ -22,15 +22,13 @@ PRINTL(TIME.STOPWATCH("READ"));
 TIME.WAIT(1.5);
 
 // Stops stopwatch and stores inside a variable, otherwise the time would be lost since it returns the time
-a = TIME.STOPWATCH(0);
+LIST a = TIME.STOPWATCH(0);
 
 PRINTL(a);
 
 TIME.WAIT(0.5);
 
 PRINTL(a);
-
-EXIT(0);
 
 /* EXPECTED OUTPUT AS IS:
 SINCE IT USES DATES, EXPECT THE CURRENT DATE AND HOUR ACCORDING TO GMT 0, AND

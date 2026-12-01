@@ -1,9 +1,11 @@
 __pycache__
 publish_changes.bat
+build_test.bat
 teste.py
 VERSION2.txt
 watch.py
 output
-ErrorsTesting2.mow
 OldVersions
 venv
+build
+dist

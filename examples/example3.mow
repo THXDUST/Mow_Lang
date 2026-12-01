@@ -25,7 +25,6 @@ stack = stack.APPEND(stack.POP() ^ 2);
 
 PRINTL("Exponent: "+stack[0]);
 PRINTL("\n\nHey, this is the end of the code!");
-EXIT(0);
 
 /* EXPECTED OUTPUT AS IS:
 Initializing with values 10 and 5

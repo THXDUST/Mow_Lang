@@ -15,8 +15,6 @@ FUNCTION INT testB(a: INT) {
 PRINTL("\n\n--------------");
 PRINTL(testB(6));
 
-EXIT();
-
 /*EXPECTED OUTPUT AS IS:
 
 

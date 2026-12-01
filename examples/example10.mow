@@ -27,7 +27,6 @@ IF (1 == 2) {
 }
 
 PRINTL(stack);
-EXIT(0);
 
 /* EXPECTED OUTPUT AS IS:
 [2, 4]

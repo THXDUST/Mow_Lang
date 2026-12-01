@@ -34,7 +34,6 @@ PRINTL("Result: "+stack[-1]+"\n-");
 
 // Break point, it activates if given --debug in cli
 BREAKPOINT();
-EXIT();
 
 /* EXPECTED OUTPUT AS IS:
 Inserting 10...

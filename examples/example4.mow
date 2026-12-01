@@ -26,7 +26,6 @@ stack = stack.APPEND(a / b);
 
 // Should print the result
 PRINTL("Result: "+stack[0]);
-EXIT(0);
 
 /* EXPECTED OUTPUT AS IS:
 USING "9.5", "10", and "5" AS OUTPUT:
